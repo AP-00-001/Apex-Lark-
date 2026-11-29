@@ -379,7 +379,7 @@ td .vf,td .del{margin:2px}
 .float{position:absolute;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.32);border-radius:16px;padding:10px 14px;color:#fff;font-weight:600;font-size:14px;animation:bob 5s ease-in-out infinite;box-shadow:0 18px 34px -18px rgba(0,0,0,.5)}
 .float small{display:block;font-weight:400;color:#DCEBFF}
 .f1{right:22px;top:92px}
-.f2{right:36px;bottom:150px;animation-delay:-2.2s}
+.f2{right:30px;top:312px;animation-delay:-2.2s}
 .lgr{display:flex;flex-direction:column;gap:16px;margin:0;padding:48px 40px;background:var(--card);justify-content:center}
 .lhead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
 .shield{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--blue) 12%,transparent);flex:none}
@@ -423,6 +423,10 @@ td .vf,td .del{margin:2px}
 .closedbox a:not(.btn){color:var(--blue);font-weight:600}
 .sform .tgs{display:flex;align-items:center;gap:12px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;font-weight:600}
 .sform .tgs input{width:20px;height:20px;accent-color:var(--blue)}
+.okid{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:12px 14px;margin:0 0 18px;animation:pin .5s 1.2s backwards}
+.okid small{display:block;color:var(--muted);font-size:12px}
+.okrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0}
+.okid b{font:800 26px Poppins,sans-serif;letter-spacing:.08em;color:var(--blue)}
 .tfm{max-width:520px}
 .tres{max-width:760px}
 .trk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:16px;animation:pin .4s}
@@ -442,6 +446,47 @@ td .vf,td .del{margin:2px}
 .rejm{margin:14px 0 0;color:var(--muted)}
 .cur-l{margin:10px 0 0;color:var(--muted)}
 .ssel{margin-top:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:5px 8px;font:500 13px "DM Sans",sans-serif;width:auto}
+.trhero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0B3FA8,var(--blue) 55%,var(--cyan));color:#fff;border-radius:32px;padding:44px 36px}
+.trhero h2{color:#fff;position:relative}
+.trhero p{color:#E3EEFF;margin:8px 0 22px;position:relative}
+.trhero .orb{opacity:.3}
+.ttabs{position:relative;display:inline-flex;background:rgba(255,255,255,.18);border-radius:999px;padding:4px;margin-bottom:16px}
+.ttab{border:0;background:transparent;color:#fff;padding:9px 20px;border-radius:999px;font:600 15px Poppins,sans-serif;cursor:pointer}
+.ttab.on{background:#fff;color:var(--blue)}
+.tfx{position:relative;display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;margin:0}
+.tm{display:flex;gap:12px;flex:1;min-width:260px}
+.tfx input{flex:1;min-width:0;border:2px solid transparent;border-radius:16px;padding:15px 18px;font-size:17px;background:#fff;color:#0B1B33}
+.tfx input[name=tcode]{letter-spacing:.12em;font-weight:600;text-transform:uppercase}
+.tbtn{position:relative;min-width:130px}
+.tbtn .spin{display:none;position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid rgba(11,27,51,.25);border-top-color:#0B1B33;border-radius:50%;animation:rot .7s linear infinite}
+.tbtn.ld .spin{display:block}
+.tbtn.ld .bl{opacity:0}
+.tmsg{position:relative;min-height:1.4em;margin-top:12px;font-weight:600;color:#FFE9B8}
+.tres{display:grid;gap:18px;margin-top:22px;max-width:none}
+.trk2{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;animation:pin .5s;box-shadow:0 30px 60px -36px rgba(10,108,255,.5)}
+.trtop{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.trtop small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.trtop h3{font-size:26px;margin:2px 0 8px}
+.tid{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:10px 16px;text-align:center}
+.tid b{font:800 20px Poppins,sans-serif;letter-spacing:.08em;color:var(--blue)}
+.tprog{display:flex;align-items:center;gap:12px;margin:22px 0 4px}
+.tbar{flex:1;height:10px;border-radius:8px;background:var(--bg);overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--cyan));animation:grow 1.1s ease}
+@keyframes grow{from{width:0}}
+.tprog span{font-weight:600;color:var(--blue);min-width:96px;text-align:right}
+.trk2 .tl li span{display:block}
+.trk2 .tl li small{display:block;font-size:11px;color:var(--muted);margin-top:2px;min-height:14px}
+.trk2.sel .tl li.cur b{background:#2ED47A;border-color:#2ED47A;box-shadow:0 0 0 5px rgba(46,212,122,.25)}
+.trk2.sel .tl li.done::before,.trk2.sel .tl li.cur::before{background:#2ED47A}
+.trk2.sel .tbar i{background:linear-gradient(90deg,#2ED47A,#7CE8B0)}
+.tnote{background:color-mix(in srgb,var(--blue) 8%,transparent);border-radius:18px;padding:16px 18px;margin-top:16px}
+.tnote b{display:block;font-size:17px}
+.tnote p{margin:4px 0 0;color:var(--muted)}
+.trk2.sel .tnote{background:rgba(46,212,122,.14)}
+.trk2.rej .tnote{background:rgba(229,72,77,.1)}
+.tfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:14px}
+.tfoot a{color:var(--blue);font-weight:600}
+@media (max-width:560px){.trhero{padding:32px 22px}.trk2{padding:20px}.tl li span{font-size:11px}.tprog span{min-width:0}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -580,14 +625,18 @@ td .vf,td .del{margin:2px}
 </div></section>
 
 <section id="track" data-page="track"><div class="wrap">
-  <h2 class="reveal">Track your application</h2>
-  <p class="sub reveal">Enter the email and phone number you used when applying to see your current stage.</p>
-  <form id="tf" class="cform tfm reveal" novalidate>
-    <input name="temail" type="email" placeholder="Email address" aria-label="Email address" required>
-    <input name="tphone" type="tel" placeholder="Phone number" aria-label="Phone number" required>
-    <button class="btn" type="submit">Check status</button>
-    <div id="tmsg" class="cmsg" role="status"></div>
-  </form>
+  <div class="trhero reveal">
+    <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>
+    <h2>Track your application</h2>
+    <p>See exactly where your application stands, any time.</p>
+    <div class="ttabs" role="tablist"><button type="button" class="ttab on" data-m="code" role="tab">Tracking ID</button><button type="button" class="ttab" data-m="ep" role="tab">Email &amp; phone</button></div>
+    <form id="tf" class="tfx" novalidate>
+      <div class="tm tm-code"><input name="tcode" placeholder="AL-XXXXXXXX" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="11" aria-label="Tracking ID"></div>
+      <div class="tm tm-ep" hidden><input name="temail" type="email" placeholder="Email address" aria-label="Email address"><input name="tphone" type="tel" placeholder="Phone number" aria-label="Phone number"></div>
+      <button class="btn tbtn" type="submit"><span class="bl">Track</span><i class="spin" aria-hidden="true"></i></button>
+    </form>
+    <div id="tmsg" class="tmsg" role="status"></div>
+  </div>
   <div id="tres" class="tres"></div>
 </div></section>
 
@@ -694,7 +743,7 @@ td .vf,td .del{margin:2px}
         <div class="dpan2"><div class="panel"><h3>Applications by role</h3><div id="bars"></div></div><div class="panel"><h3>Latest activity</h3><ul id="recent" class="recent"></ul></div></div>
       </div>
       <div id="v-applications" class="dv" hidden>
-        <div class="tbar"><h3>Applications <span id="ac">0</span></h3><input id="aq" type="search" placeholder="Search name, email, college…" aria-label="Search applications"><select id="ar" aria-label="Filter by role"><option value="">All roles</option><option>AI/ML Intern</option><option>Data Analytics Intern</option><option>Data Science Intern</option><option>Full-Stack Development Intern</option></select><button id="csva" class="vf" type="button">⬇ Download CSV</button></div>
+        <div class="tbar"><h3>Applications <span id="ac">0</span></h3><input id="aq" type="search" placeholder="Search name, email, ID…" aria-label="Search applications"><select id="ar" aria-label="Filter by role"><option value="">All roles</option><option>AI/ML Intern</option><option>Data Analytics Intern</option><option>Data Science Intern</option><option>Full-Stack Development Intern</option></select><button id="csva" class="vf" type="button">⬇ Download CSV</button></div>
         <div class="tw"><table><thead><tr><th>Applicant</th><th>Contact</th><th>Education</th><th>Role</th><th>Resume</th><th>Submitted</th><th></th></tr></thead><tbody id="arows"></tbody></table></div>
       </div>
       <div id="v-messages" class="dv" hidden>
@@ -757,7 +806,10 @@ td .vf,td .del{margin:2px}
 
 <div id="okov" class="okov" hidden role="dialog" aria-modal="true" aria-label="Confirmation">
   <div class="okc"><div class="tickw"><svg class="tick" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="50"/><path d="M32 57l16 16 30-34"/></svg><div class="conf" id="conf" aria-hidden="true"></div></div>
-    <h3 id="okt">Application submitted!</h3><p id="okp"></p><button class="btn" id="okb" type="button">Done</button></div>
+    <h3 id="okt">Application submitted!</h3><p id="okp"></p>
+    <div id="okid" class="okid" hidden><small>Your tracking ID</small><div class="okrow"><b id="okidv"></b><button type="button" id="okcopy" class="vf">Copy</button></div><small>A confirmation with this ID is also sent to your email. Keep it to track your application.</small></div>
+    <button class="btn" id="okb" type="button">Done</button>
+    <a id="okgo" class="lgback" href="#track" hidden style="display:block;margin-top:12px">Track my application →</a></div>
 </div>
 <script>
 (function(){
@@ -767,7 +819,7 @@ td .vf,td .del{margin:2px}
   function tok(){return TOKEN}
   function ER(c){return {ok:false,error:c}}
   function ms(r){return Date.parse(r.created_at)||0}
-  function mapApp(r){return {id:r.id,at:ms(r),name:r.name,email:r.email,phone:r.phone,city:r.city,qual:r.qual,college:r.college,branch:r.branch,year:r.year,role:r.role,duration:r.duration,skills:r.skills,link:r.link,why:r.why,joined:r.joined||[],resume:r.resume_path?{id:r.resume_path,name:r.resume_name||'resume.pdf'}:null,verified:!!r.verified,status:r.status||'received'}}
+  function mapApp(r){return {id:r.id,at:ms(r),name:r.name,email:r.email,phone:r.phone,city:r.city,qual:r.qual,college:r.college,branch:r.branch,year:r.year,role:r.role,duration:r.duration,skills:r.skills,link:r.link,why:r.why,joined:r.joined||[],resume:r.resume_path?{id:r.resume_path,name:r.resume_name||'resume.pdf'}:null,verified:!!r.verified,status:r.status||'received',code:r.tracking_code}}
   function mapMsg(r){return {id:r.id,at:ms(r),name:r.name,email:r.email,phone:r.phone,subject:r.subject,message:r.message}}
   function net(e){if(e&&/fetch|network|failed/i.test(e.message||''))throw new TypeError('net')}
   function chk(r){if(r.error){net(r.error);throw ER('server')}return {ok:true}}
@@ -781,11 +833,13 @@ td .vf,td .del{margin:2px}
     if(a==='application'){
       var path=null,up=Promise.resolve();
       if(d.resume&&d.resume.file){path=uid()+'.pdf';up=sb.storage.from('resumes').upload(path,d.resume.file,{contentType:'application/pdf'}).then(function(r){if(r.error){path=null;return 'fail'}return 'ok'},function(){path=null;return 'fail'})}
-      return up.then(function(u){return sb.from('applications').insert({name:d.name,email:d.email,phone:d.phone,city:d.city,qual:d.qual,college:d.college,branch:d.branch,year:d.year,role:d.role,duration:d.duration,skills:d.skills,link:d.link,why:d.why,joined:d.joined||[],resume_path:path,resume_name:path&&d.resume?d.resume.name:null}).then(function(r){if(r.error){net(r.error);throw ER(/applications_closed/.test(r.error.message||'')?'closed':'server')}return {ok:true,noResume:!!(d.resume&&u==='fail')}})});
+      function genCode(){var al='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='',x=new Uint8Array(8);(window.crypto||window.msCrypto).getRandomValues(x);for(var i=0;i<8;i++)s+=al[x[i]%32];return 'AL-'+s}
+      function ins(u,n){var code=genCode();return sb.from('applications').insert({name:d.name,email:d.email,phone:d.phone,city:d.city,qual:d.qual,college:d.college,branch:d.branch,year:d.year,role:d.role,duration:d.duration,skills:d.skills,link:d.link,why:d.why,joined:d.joined||[],resume_path:path,resume_name:path&&d.resume?d.resume.name:null,tracking_code:code}).then(function(r){if(r.error){net(r.error);if(n<3&&/duplicate|23505|unique/i.test((r.error.code||'')+' '+(r.error.message||'')))return ins(u,n+1);throw ER(/applications_closed/.test(r.error.message||'')?'closed':'server')}return {ok:true,code:code,noResume:!!(d.resume&&u==='fail')}})}
+      return up.then(function(u){return ins(u,0)});
     }
     if(a==='message')return sb.from('messages').insert({name:d.name,email:d.email,phone:d.phone,subject:d.subject,message:d.message}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true}});
     if(a==='login')return sb.auth.signInWithPassword({email:b.user,password:b.pass}).then(function(r){if(r.error){net(r.error);throw ER(/rate|too many|limit/i.test(r.error.message||'')?'locked':'bad')}TOKEN='sb';return {ok:true,token:'sb'}});
-    if(a==='track')return sb.rpc('track_status',{p_email:b.email,p_phone:b.phone}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,rows:r.data||[]}});
+    if(a==='track')return sb.rpc('track_application',{p_code:b.code||null,p_email:b.email||null,p_phone:b.phone||null}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,rows:r.data||[]}});
     return sb.auth.getSession().then(function(s){
       if(!(s&&s.data&&s.data.session))throw ER('auth');
       if(a==='list')return Promise.all([sb.from('applications').select('*').order('created_at',{ascending:false}),sb.from('messages').select('*').order('created_at',{ascending:false})]).then(function(rs){if(rs[0].error||rs[1].error){net(rs[0].error||rs[1].error);throw ER('server')}return {ok:true,applications:rs[0].data.map(mapApp),messages:rs[1].data.map(mapMsg)}});
@@ -851,15 +905,19 @@ td .vf,td .del{margin:2px}
     });
   }
   var step=1,last=3,af=document.getElementById('f'),LINKS=[],COMM=[['discord','Discord server','💬','Your Discord username'],['whatsapp','WhatsApp group','🟢','Your WhatsApp number'],['telegram','Telegram group','✈️','Your Telegram username']];
-  function showOk(title,text){
+  function showOk(title,text,code){
     var ov=document.getElementById('okov'),cf=document.getElementById('conf'),cols=['#0A6CFF','#00B8D9','#FFB020','#2ED47A','#FF5D73'];
     cf.innerHTML='';
     for(var i=0;i<16;i++){var a=Math.PI*2*i/16+Math.random()*.3,r=70+Math.random()*40,s=document.createElement('i');s.style.setProperty('--x',Math.round(Math.cos(a)*r)+'px');s.style.setProperty('--y',Math.round(Math.sin(a)*r)+'px');s.style.setProperty('--c',cols[i%cols.length]);cf.appendChild(s)}
     document.getElementById('okt').textContent=title;document.getElementById('okp').textContent=text;
+    document.getElementById('okid').hidden=!code;document.getElementById('okgo').hidden=!code;
+    if(code){document.getElementById('okidv').textContent=code;var ti=document.querySelector('input[name=tcode]');if(ti)ti.value=code;try{localStorage.setItem('al_track',code)}catch(x){}}
     ov.hidden=false;document.getElementById('okb').focus();
   }
   function closeOk(){document.getElementById('okov').hidden=true}
   document.getElementById('okb').addEventListener('click',closeOk);
+  document.getElementById('okgo').addEventListener('click',closeOk);
+  document.getElementById('okcopy').addEventListener('click',function(){var c=document.getElementById('okidv').textContent,b=this;function done(){b.textContent='Copied \u2713';setTimeout(function(){b.textContent='Copy'},1600)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(done,done)}else{done()}});
   document.getElementById('okov').addEventListener('click',function(e){if(e.target===this)closeOk()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOk()});
   function goStep(n){step=n;af.querySelectorAll('.st').forEach(function(s){s.classList.toggle('on',+s.dataset.s===n)});document.querySelectorAll('.stp li').forEach(function(li,i){li.classList.toggle('on',i+1===n);li.classList.toggle('done',i+1<n)});document.getElementById('pb').style.width=(n*100/last)+'%';document.getElementById('bk').hidden=n===1;document.getElementById('nx').hidden=n===last;document.getElementById('sb').hidden=n!==last}
@@ -916,7 +974,7 @@ td .vf,td .del{margin:2px}
       m.textContent='Submitting…';
       return saveEntry('applications',d).then(function(res){
         m.textContent='';
-        showOk('Application submitted!','Thank you, '+d.name+'. Our team will review your application and contact you soon. You can check your status any time on the Track Status page.'+(up&&!(res&&res.noResume)?'':' Your resume could not be uploaded, so please email it to support.apexlark@gmail.com.'));
+        showOk('Application submitted!','Thank you, '+d.name+'. Our team will review your application and contact you soon. You can check your status any time on the Track Status page.'+(up&&!(res&&res.noResume)?'':' Your resume could not be uploaded, so please email it to support.apexlark@gmail.com.'),res&&res.code);
         af.reset();document.querySelectorAll('.ccard').forEach(function(c){c.dataset.clicked=''});goStep(1);
       },function(err){
         if(err&&err.error==='closed'){setClosed(true);m.textContent='';return}
@@ -935,7 +993,7 @@ td .vf,td .del{margin:2px}
       window.location.href='mailto:support.apexlark@gmail.com?subject='+encodeURIComponent('Website enquiry: '+d.subject)+'&body='+encodeURIComponent('Name: '+d.name+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\n\n'+d.message);
     });
   });
-  var AH="61b7d1e5fbc888ff73a06516d1fc694c6a3df8ced418ab51fbab80ce1f31dc67",lg=document.getElementById('alogin'),dash=document.getElementById('adash'),unsubs=[],D={applications:[],messages:[]},ROLES=['AI/ML Intern','Data Analytics Intern','Data Science Intern','Full-Stack Development Intern'];
+  var AH="70f3db5253b3e6b05cb39305f747fd602481394fc962d8d9ecfb83a48e8dd856",lg=document.getElementById('alogin'),dash=document.getElementById('adash'),unsubs=[],D={applications:[],messages:[]},ROLES=['AI/ML Intern','Data Analytics Intern','Data Science Intern','Full-Stack Development Intern'];
   function $(i){return document.getElementById(i)}
   function sha256js(str){
     var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
@@ -975,11 +1033,11 @@ td .vf,td .del{margin:2px}
   function lnk(v){return /^https?:\/\//i.test(v||'')?'<a href="'+esc(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a>':esc(v)}
   function fld(l,v){return '<div><small>'+l+'</small>'+(v||'—')+'</div>'}
   function renderApps(){
-    var q=$('aq').value.trim(),r=$('ar').value,list=D.applications.filter(function(x){return hit(x.e,q,['name','email','phone','role','qual','college','city','skills','branch'])&&(!r||x.e.role===r)});
+    var q=$('aq').value.trim(),r=$('ar').value,list=D.applications.filter(function(x){return hit(x.e,q,['name','email','phone','role','qual','college','city','skills','branch','code'])&&(!r||x.e.role===r)});
     $('ac').textContent=list.length;
     $('arows').innerHTML=list.map(function(x){var e=x.e;
       return '<tr><td><div class="nm"><span class="dav">'+ini(e.name)+'</span><button class="vw" type="button" title="Show details">'+esc(e.name)+'</button>'+(e.verified?' <span class="chip2" style="background:color-mix(in srgb,#2ED47A 22%,transparent)">✓ Verified</span>':'')+'</div></td><td><a href="mailto:'+esc(e.email)+'">'+esc(e.email)+'</a><br><small>'+esc(e.phone)+'</small></td><td>'+esc(e.qual)+'<br><small>'+esc(e.college)+'</small></td><td><span class="chip2">'+esc(e.role)+'</span><br><small>'+esc(e.duration)+'</small>'+(BACKEND?'<br>'+statusSel(e):'')+'</td><td>'+rlink(e.resume)+'</td><td title="'+esc(new Date(e.at||0).toLocaleString())+'">'+rel(e.at)+'</td><td>'+delBtn('applications',x)+'</td></tr>'+
-      '<tr class="dr" hidden><td colspan="7"><div class="dgrid">'+fld('City',esc(e.city))+fld('Branch',esc(e.branch))+fld('Year / status',esc(e.year))+fld('Skills',esc(e.skills))+fld('Link',lnk(e.link))+fld('Communities joined',esc((e.joined||[]).map(function(j){return typeof j==='string'?j:j.p+' ('+j.h+')'}).join(', ')))+fld('Status',e.verified?'✓ Verified':'Not verified yet')+fld('Why this internship',esc(e.why))+fld('Submitted',esc(new Date(e.at||0).toLocaleString()))+'</div></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">No applications found.</td></tr>';
+      '<tr class="dr" hidden><td colspan="7"><div class="dgrid">'+fld('City',esc(e.city))+fld('Branch',esc(e.branch))+fld('Year / status',esc(e.year))+fld('Skills',esc(e.skills))+fld('Link',lnk(e.link))+fld('Communities joined',esc((e.joined||[]).map(function(j){return typeof j==='string'?j:j.p+' ('+j.h+')'}).join(', ')))+fld('Status',e.verified?'✓ Verified':'Not verified yet')+fld('Why this internship',esc(e.why))+fld('Tracking ID',esc(e.code))+fld('Submitted',esc(new Date(e.at||0).toLocaleString()))+'</div></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">No applications found.</td></tr>';
   }
   function renderMsgs(){
     var q=$('mq').value.trim(),s=$('ms').value,list=D.messages.filter(function(x){return hit(x.e,q,['name','email','phone','subject','message'])&&(!s||x.e.subject===s)});
@@ -1049,24 +1107,36 @@ var fails=0,lockUntil=0;
     m.textContent='Saving…';
     (BACKEND?api({action:'saveSettings',data:o}):getDb().then(function(db){if(!db)throw 0;return db.doc('settings/community').set(o)})).then(function(){m.textContent='Saved. Changes are live for new visitors.'},function(){m.textContent='Could not save. Open this page from the owner\u2019s account.'});
   });
-  var TSTEPS=[['received','Received'],['resume_review','Resume reviewed'],['exam','Exam'],['interview','Interview'],['selected','Selected']];
+  var TSTEPS=[['received','Received','We have received your application. Our team will review it soon.'],['resume_review','Resume reviewed','Your resume has been reviewed by our team.'],['exam','Exam','You have reached the exam stage. Please watch your email for the details.'],['interview','Interview','Great progress! You are at the interview stage.'],['selected','Selected','Congratulations! You have been selected. Our team will contact you shortly.']],tmode='code';
+  document.querySelectorAll('.ttab').forEach(function(b){b.addEventListener('click',function(){tmode=b.dataset.m;document.querySelectorAll('.ttab').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelector('.tm-code').hidden=tmode!=='code';document.querySelector('.tm-ep').hidden=tmode!=='ep';$('tmsg').textContent=''})});
+  function fdate(v,t){if(!v)return '';var d=new Date(v);return d.toLocaleDateString(undefined,{day:'numeric',month:'short'})+(t?', '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}):'')}
+  function renderTrack(rows){
+    var ids=TSTEPS.map(function(s){return s[0]});
+    $('tres').innerHTML=rows.map(function(x){
+      var i=ids.indexOf(x.status),rej=x.status==='rejected',hist={};
+      (x.history||[]).forEach(function(h){hist[h.status]=h.at});
+      var pct=rej?0:Math.round((i+1)/TSTEPS.length*100);
+      var li=TSTEPS.map(function(s,k){var c=!rej&&k<i?'done':(!rej&&k===i?'cur':'');return '<li class="'+c+'"><b>'+(c==='done'?'\u2713':(k+1))+'</b><span>'+s[1]+'</span><small>'+fdate(hist[s[0]])+'</small></li>'}).join('');
+      var label=rej?'Not selected this time':TSTEPS[i]?TSTEPS[i][1]:'Received',msg=rej?'Thank you for applying. You were not selected this time. You are welcome to apply again in the future.':(TSTEPS[i]?TSTEPS[i][2]:'');
+      var icon=rej?'\ud83d\udcac':(x.status==='selected'?'\ud83c\udf89':'\u23f3');
+      return '<article class="trk2'+(x.status==='selected'?' sel':'')+(rej?' rej':'')+'"><div class="trtop"><div><small>Application</small><h3>'+esc(x.role)+'</h3><span class="chip2">'+esc(x.duration)+'</span></div><div class="tid"><small>Tracking ID</small><b>'+esc(x.tracking_code)+'</b></div></div>'
+        +(rej?'':'<div class="tprog"><div class="tbar"><i style="width:'+pct+'%"></i></div><span>'+pct+'% complete</span></div>')
+        +'<ol class="tl">'+li+'</ol><div class="tnote"><b>'+icon+' '+esc(label)+'</b><p>'+esc(msg)+'</p></div>'
+        +'<div class="tfoot"><span>Applied '+esc(fdate(x.created_at))+'</span><span>Last updated '+esc(fdate(x.updated_at,true))+'</span><a href="mailto:support.apexlark@gmail.com?subject='+encodeURIComponent('Application '+x.tracking_code)+'">Contact support</a></div></article>';
+    }).join('');
+  }
   $('tf').addEventListener('submit',function(e){
-    e.preventDefault();var f=this,m=$('tmsg'),r=$('tres'),em=f.elements.temail,ph=f.elements.tphone;
-    if(!em.value.trim()||!em.validity.valid||ph.value.replace(/\D/g,'').length<10){m.textContent='Please enter your email and a 10-digit phone number.';return}
-    m.textContent='Checking…';r.innerHTML='';
-    api({action:'track',email:em.value.trim(),phone:ph.value.trim()}).then(function(j){
-      var rows=j.rows||[];m.textContent=rows.length?'':'No application found for these details. Please check your email and phone number.';
-      r.innerHTML=rows.map(function(x){
-        var ids=TSTEPS.map(function(s){return s[0]}),i=ids.indexOf(x.status),rej=x.status==='rejected';
-        var li=TSTEPS.map(function(s,k){return '<li class="'+(!rej&&k<i?'done':(!rej&&k===i?'cur':''))+'"><b>'+(!rej&&k<i?'\u2713':(k+1))+'</b>'+s[1]+'</li>'}).join('');
-        return '<article class="trk'+(x.status==='selected'?' sel':'')+'"><div class="trh"><b>'+esc(x.role)+'</b><span class="chip2">'+esc(x.duration)+'</span><span class="when">Applied '+esc(new Date(x.created_at).toLocaleDateString())+'</span></div>'+(rej?'<p class="rejm">Thank you for applying. You were not selected this time. You are welcome to apply again.</p>':'<ol class="tl">'+li+'</ol><p class="cur-l">Current stage: <b>'+esc(TSTEPS[i]?TSTEPS[i][1]:'Received')+'</b></p>')+'</article>';
-      }).join('');
-    },function(err){m.textContent=err&&err.error?'Something went wrong. Please try again.':'Cannot reach the server. Check your internet connection.'});
+    e.preventDefault();var f=this,m=$('tmsg'),b=f.querySelector('.tbtn'),args={action:'track'};
+    if(tmode==='code'){var c=f.elements.tcode.value.trim().toUpperCase();if(!/^AL-[A-Z0-9]{8}$/.test(c)){m.textContent='Please enter a valid tracking ID, like AL-7K2M9XQ4.';return}args.code=c}
+    else{var em=f.elements.temail,ph=f.elements.tphone;if(!em.value.trim()||!em.validity.valid||ph.value.replace(/\D/g,'').length<10){m.textContent='Please enter your email and a 10-digit phone number.';return}args.email=em.value.trim();args.phone=ph.value.trim()}
+    m.textContent='';$('tres').innerHTML='';b.classList.add('ld');b.disabled=true;
+    api(args).then(function(j){var rows=j.rows||[];if(!rows.length)m.textContent='No application found. Please check your details and try again.';else renderTrack(rows)},function(err){m.textContent=err&&err.error?'Something went wrong. Please try again.':'Cannot reach the server. Check your internet connection.'}).then(function(){b.classList.remove('ld');b.disabled=false});
   });
+  try{var sc=localStorage.getItem('al_track');if(sc)$('tf').elements.tcode.value=sc}catch(x){}
   dash.addEventListener('change',function(e){var s=e.target.closest('.ssel');if(!s)return;var st=$('astat');st.textContent='Updating status…';api({action:'status',id:s.dataset.id,status:s.value}).then(function(){st.textContent='Status updated. The candidate gets an email.';return refresh()},failMsg)});
   var SL={};STAT.forEach(function(s){SL[s[0]]=s[1]});
   function dstr(v){return v?new Date(v).toISOString().slice(0,16).replace('T',' '):''}
-  $('csva').addEventListener('click',function(){csv(D.applications.map(function(x){return x.e}),[[function(e){return dstr(e.at)},'Submitted'],[function(e){return e.name},'Name'],[function(e){return e.email},'Email'],[function(e){return e.phone},'Phone'],[function(e){return e.city},'City'],[function(e){return e.qual},'Qualification'],[function(e){return e.college},'College'],[function(e){return e.branch},'Branch'],[function(e){return e.year},'Year'],[function(e){return e.role},'Role'],[function(e){return e.duration},'Duration'],[function(e){return e.skills},'Skills'],[function(e){return e.link},'Link'],[function(e){return e.why},'Why'],[function(e){return (e.joined||[]).map(function(j){return typeof j==='string'?j:j.p+' ('+j.h+')'}).join('; ')},'Communities joined'],[function(e){return SL[e.status]||e.status},'Status'],[function(e){return e.verified?'Yes':'No'},'Verified'],[function(e){return e.resume?'Uploaded':'No'},'Resume']],'apex-lark-applications.csv')});
+  $('csva').addEventListener('click',function(){csv(D.applications.map(function(x){return x.e}),[[function(e){return dstr(e.at)},'Submitted'],[function(e){return e.code},'Tracking ID'],[function(e){return e.name},'Name'],[function(e){return e.email},'Email'],[function(e){return e.phone},'Phone'],[function(e){return e.city},'City'],[function(e){return e.qual},'Qualification'],[function(e){return e.college},'College'],[function(e){return e.branch},'Branch'],[function(e){return e.year},'Year'],[function(e){return e.role},'Role'],[function(e){return e.duration},'Duration'],[function(e){return e.skills},'Skills'],[function(e){return e.link},'Link'],[function(e){return e.why},'Why'],[function(e){return (e.joined||[]).map(function(j){return typeof j==='string'?j:j.p+' ('+j.h+')'}).join('; ')},'Communities joined'],[function(e){return SL[e.status]||e.status},'Status'],[function(e){return e.verified?'Yes':'No'},'Verified'],[function(e){return e.resume?'Uploaded':'No'},'Resume']],'apex-lark-applications.csv')});
   $('csvm').addEventListener('click',function(){csv(D.messages.map(function(x){return x.e}),[[function(e){return dstr(e.at)},'Submitted'],[function(e){return e.name},'Name'],[function(e){return e.email},'Email'],[function(e){return e.phone},'Phone'],[function(e){return e.subject},'Subject'],[function(e){return e.message},'Message']],'apex-lark-messages.csv')});
   if(sb)sb.auth.getSession().then(function(r){if(r&&r.data&&r.data.session){TOKEN='sb';show()}});
   var lgi=$('lgimg'),hl=document.querySelector('.logo img');if(lgi&&hl)lgi.src=hl.src;
