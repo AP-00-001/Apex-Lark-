@@ -427,6 +427,11 @@ td .vf,td .del{margin:2px}
 .okid small{display:block;color:var(--muted);font-size:12px}
 .okrow{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0}
 .okid b{font:800 26px Poppins,sans-serif;letter-spacing:.08em;color:var(--blue)}
+.dmain{min-width:0}
+.rbk{display:none;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;background:var(--card);color:var(--ink)}
+body[data-pg="recruiters"] .rbk{display:inline-block}
+body[data-pg="recruiters"] footer,body[data-pg="recruiters"] .cbtn,body[data-pg="recruiters"] .ctip,body[data-pg="recruiters"] .cbox{display:none!important}
+body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .btn.sm,body[data-pg="recruiters"] header .mwrap{display:none}
 .tfm{max-width:520px}
 .tres{max-width:760px}
 .trk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:16px;animation:pin .4s}
@@ -470,15 +475,15 @@ td .vf,td .del{margin:2px}
 .tid{background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:10px 16px;text-align:center}
 .tid b{font:800 20px Poppins,sans-serif;letter-spacing:.08em;color:var(--blue)}
 .tprog{display:flex;align-items:center;gap:12px;margin:22px 0 4px}
-.tbar{flex:1;height:10px;border-radius:8px;background:var(--bg);overflow:hidden}
-.tbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--cyan));animation:grow 1.1s ease}
+.pgbar{flex:1;height:10px;border-radius:8px;background:var(--bg);overflow:hidden}
+.pgbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--cyan));animation:grow 1.1s ease}
 @keyframes grow{from{width:0}}
 .tprog span{font-weight:600;color:var(--blue);min-width:96px;text-align:right}
 .trk2 .tl li span{display:block}
 .trk2 .tl li small{display:block;font-size:11px;color:var(--muted);margin-top:2px;min-height:14px}
 .trk2.sel .tl li.cur b{background:#2ED47A;border-color:#2ED47A;box-shadow:0 0 0 5px rgba(46,212,122,.25)}
 .trk2.sel .tl li.done::before,.trk2.sel .tl li.cur::before{background:#2ED47A}
-.trk2.sel .tbar i{background:linear-gradient(90deg,#2ED47A,#7CE8B0)}
+.trk2.sel .pgbar i{background:linear-gradient(90deg,#2ED47A,#7CE8B0)}
 .tnote{background:color-mix(in srgb,var(--blue) 8%,transparent);border-radius:18px;padding:16px 18px;margin-top:16px}
 .tnote b{display:block;font-size:17px}
 .tnote p{margin:4px 0 0;color:var(--muted)}
@@ -487,13 +492,88 @@ td .vf,td .del{margin:2px}
 .tfoot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:14px}
 .tfoot a{color:var(--blue);font-weight:600}
 @media (max-width:560px){.trhero{padding:32px 22px}.trk2{padding:20px}.tl li span{font-size:11px}.tprog span{min-width:0}}
+.dash{grid-template-columns:250px minmax(0,1fr);gap:28px;max-width:100%}
+.dside{top:92px}
+.dside .lo{width:100%}
+.dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.dgreet h3{font-size:28px}
+.dgreet p{margin:2px 0 0}
+.dtools{display:flex;align-items:center;gap:12px}
+.upd{color:var(--muted);font-size:13px}
+.astat{margin:0 0 14px;color:var(--muted);font-weight:500}
+.astat:empty{display:none}
+.astat .vf{margin-left:8px}
+.tbar input,.tbar select{width:auto;min-width:0;flex:1 1 170px;max-width:260px}
+.tbar h3{flex:1 1 100%;margin:0 0 2px}
+@media (min-width:900px){.tbar h3{flex:0 0 auto;margin-right:auto}}
+.schips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.sc{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:500 14px "DM Sans",sans-serif;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.sc em{font-style:normal;font-size:12px;background:var(--bg);border-radius:999px;padding:1px 8px;color:var(--muted)}
+.sc.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.sc.on em{background:rgba(255,255,255,.22);color:#fff}
+.alist{display:grid;gap:12px}
+.arow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) 180px auto;gap:16px 20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;transition:box-shadow .2s,border-color .2s}
+.arow:hover{border-color:color-mix(in srgb,var(--blue) 40%,var(--line));box-shadow:0 18px 36px -26px rgba(10,108,255,.6)}
+.ar-main{display:flex;gap:12px;align-items:center;min-width:0}
+.ar-main .dav{width:42px;height:42px;font-size:17px}
+.ar-id{min-width:0;display:grid;gap:1px}
+.ar-nm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ar-nm .vw{font-size:16px}
+.vbadge{font-size:12px;font-weight:600;color:#157A47;background:rgba(46,212,122,.2);border-radius:999px;padding:2px 9px}
+.ar-em{color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.ar-em:hover{color:var(--blue)}
+.ar-id small,.ar-role small,.ar-stat small{color:var(--muted);font-size:13px}
+.ar-role{display:grid;gap:4px;min-width:0;justify-items:start}
+.ar-col{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar-stat{display:grid;gap:4px}
+.ar-stat .ssel{margin:0;width:100%}
+.ar-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ar-det{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:14px}
+.nores{color:var(--muted);font-size:13px;align-self:center}
+.more{display:block;margin:16px auto 0;padding:11px 24px}
+.empty{text-align:center;padding:44px 20px;color:var(--muted)}
+.empty .eic{font-size:40px;margin-bottom:8px}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.empty p{margin:0}
+.sk{height:84px;border-radius:20px;background:linear-gradient(90deg,var(--card) 25%,color-mix(in srgb,var(--line) 60%,var(--card)) 50%,var(--card) 75%);background-size:200% 100%;animation:shim 1.3s infinite;border:1px solid var(--line)}
+@keyframes shim{to{background-position:-200% 0}}
+.recent li .rt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.recent li .rw{margin-left:auto;color:var(--muted);white-space:nowrap}
+.bar.p-selected i{background:linear-gradient(90deg,#2ED47A,#7CE8B0)}
+.bar.p-rejected i{background:linear-gradient(90deg,#E5484D,#F59A9D)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#0B1B33;color:#fff;padding:12px 20px;border-radius:14px;font-weight:500;box-shadow:0 20px 40px -16px rgba(0,0,0,.6);transition:opacity .3s,transform .3s;z-index:70;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#C73A3F}
+.sform h3{font-size:20px}
+.recent{grid-template-columns:minmax(0,1fr)}
+.recent li{min-width:0}
+.panel,.dpan2>*{min-width:0}
+@media (max-width:1100px){.arow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ar-act{justify-content:flex-start}.ar-stat{grid-column:auto}}
+@media (max-width:900px){
+  .dash{grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:90px}
+  .dside{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:20px}
+  .dside .lo{width:auto;padding:8px 16px}
+  .dnav{position:fixed;left:0;right:0;bottom:0;z-index:50;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 30px -18px rgba(0,0,0,.45)}
+  .dn{flex-direction:column;gap:2px;font-size:12px;padding:7px 4px;justify-content:center;position:relative;text-align:center}
+  .dn span{display:block!important;font-size:18px}
+  .dn em{position:absolute;top:2px;right:calc(50% - 26px);margin:0;font-size:10px;padding:1px 6px}
+  .dtop{align-items:flex-start}
+  .dgreet h3{font-size:24px}
+  .toast{bottom:90px}
+}
+@media (max-width:640px){
+  .arow{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ar-act{justify-content:flex-start}
+  .tbar input,.tbar select{max-width:none;flex:1 1 100%}
+  .kpis{grid-template-columns:1fr 1fr}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
 <header><div class="wrap">
   <a class="logo" href="#home" aria-label="Apex Lark home"><img src="data:image/jpeg;base64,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" alt="">Apex Lark</a>
-  <nav aria-label="Main"><a class="ghost sm" href="https://vishnu-dev-png.github.io/apex-lark/" target="_blank" rel="noopener">Student login</a><a class="btn sm" href="#apply">Apply now</a><button id="tgl" class="tgl" type="button" aria-label="Switch to dark mode">🌙</button>
+  <nav aria-label="Main"><a class="rbk" href="#home">← Back to website</a><a class="ghost sm" href="https://vishnu-dev-png.github.io/apex-lark/" target="_blank" rel="noopener">Student login</a><a class="btn sm" href="#apply">Apply now</a><button id="tgl" class="tgl" type="button" aria-label="Switch to dark mode">🌙</button>
   <div class="mwrap"><button id="kb" class="tgl" type="button" aria-label="Open menu" aria-expanded="false" aria-haspopup="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="3" r="1.8"/><circle cx="9" cy="9" r="1.8"/><circle cx="9" cy="15" r="1.8"/></svg></button>
     <div id="menu" class="menu" hidden><a href="https://vishnu-dev-png.github.io/apex-lark/" target="_blank" rel="noopener">Student portal login ↗</a><a href="#home" data-nav="home">Home</a><a href="#about" data-nav="about">About</a><a href="#internships" data-nav="internships">Internships</a><a href="#process" data-nav="process">Process</a><a href="#team" data-nav="team">Team</a><a href="#apply" data-nav="apply">Apply</a><a href="#track" data-nav="track">Track status</a><a href="#contact" data-nav="contact">Contact</a><a href="#faq">FAQ</a></div></div></nav>
 </div></header>
@@ -733,35 +813,58 @@ td .vf,td .del{margin:2px}
         <button class="dn" data-v="messages" type="button"><span>✉️</span>Messages<em id="cm">0</em></button>
         <button class="dn" data-v="settings" type="button"><span>⚙️</span>Settings</button>
       </nav>
-      <button id="lout" class="ghost" type="button">Log out</button>
+      <button id="lout" class="ghost lo" type="button">Log out</button>
     </aside>
     <div class="dmain">
-      <div class="dgreet"><h3>Welcome back 👋</h3><p id="dgd"></p></div>
-      <p id="astat" class="sub" style="margin:0 0 12px"></p>
+      <div class="dtop">
+        <div class="dgreet"><h3>Welcome back 👋</h3><p id="dgd"></p></div>
+        <div class="dtools"><span id="upd" class="upd"></span><button id="rfs" class="vf" type="button">↻ Refresh</button></div>
+      </div>
+      <div id="astat" class="astat" role="status"></div>
+
       <div id="v-overview" class="dv">
         <div class="kpis"><div class="kpi"><small>Total applications</small><b id="k1">0</b></div><div class="kpi"><small>Applications today</small><b id="k2">0</b></div><div class="kpi"><small>Total messages</small><b id="k3">0</b></div><div class="kpi"><small>Messages today</small><b id="k4">0</b></div></div>
-        <div class="dpan2"><div class="panel"><h3>Applications by role</h3><div id="bars"></div></div><div class="panel"><h3>Latest activity</h3><ul id="recent" class="recent"></ul></div></div>
+        <div class="dpan2">
+          <div class="panel"><h3>Application pipeline</h3><div id="pipe"></div></div>
+          <div class="panel"><h3>Applications by role</h3><div id="bars"></div></div>
+        </div>
+        <div class="panel" style="margin-top:14px"><h3>Latest activity</h3><ul id="recent" class="recent"></ul></div>
       </div>
+
       <div id="v-applications" class="dv" hidden>
-        <div class="tbar"><h3>Applications <span id="ac">0</span></h3><input id="aq" type="search" placeholder="Search name, email, ID…" aria-label="Search applications"><select id="ar" aria-label="Filter by role"><option value="">All roles</option><option>AI/ML Intern</option><option>Data Analytics Intern</option><option>Data Science Intern</option><option>Full-Stack Development Intern</option></select><button id="csva" class="vf" type="button">⬇ Download CSV</button></div>
-        <div class="tw"><table><thead><tr><th>Applicant</th><th>Contact</th><th>Education</th><th>Role</th><th>Resume</th><th>Submitted</th><th></th></tr></thead><tbody id="arows"></tbody></table></div>
+        <div class="tbar"><h3>Applications <span id="ac">0</span></h3>
+          <input id="aq" type="search" placeholder="Search name, email, ID…" aria-label="Search applications">
+          <select id="ar" aria-label="Filter by role"><option value="">All roles</option><option>AI/ML Intern</option><option>Data Analytics Intern</option><option>Data Science Intern</option><option>Full-Stack Development Intern</option></select>
+          <select id="as" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="name">Name A to Z</option></select>
+          <button id="csva" class="vf" type="button">⬇ Download CSV</button></div>
+        <div id="schips" class="schips"></div>
+        <div id="arows" class="alist"></div>
+        <button id="amore" class="ghost more" type="button" hidden>Show more</button>
       </div>
+
       <div id="v-messages" class="dv" hidden>
-        <div class="tbar"><h3>Messages <span id="mcnt">0</span></h3><input id="mq" type="search" placeholder="Search messages…" aria-label="Search messages"><select id="ms" aria-label="Filter by subject"><option value="">All subjects</option><option>General question</option><option>Internship enquiry</option><option>Student portal help</option><option>Other</option></select><button id="csvm" class="vf" type="button">⬇ Download CSV</button></div>
+        <div class="tbar"><h3>Messages <span id="mcnt">0</span></h3>
+          <input id="mq" type="search" placeholder="Search messages…" aria-label="Search messages">
+          <select id="ms" aria-label="Filter by subject"><option value="">All subjects</option><option>General question</option><option>Internship enquiry</option><option>Student portal help</option><option>Other</option></select>
+          <button id="csvm" class="vf" type="button">⬇ Download CSV</button></div>
         <div id="mlist" class="mlist"></div>
+        <button id="mmore" class="ghost more" type="button" hidden>Show more</button>
       </div>
+
       <div id="v-settings" class="dv" hidden>
-        <div class="tbar"><h3>Community links</h3></div>
+        <div class="tbar"><h3>Settings</h3></div>
         <form id="sf" class="panel sform" novalidate>
-          <p class="sub" style="margin:0">Applicants must join these groups before they can submit the application form. Leave a field empty to hide it.</p>
+          <h3>Applications and community</h3>
           <label class="tgs"><input type="checkbox" name="open" checked><span>Accepting applications (turn off to close the Apply page)</span></label>
+          <p class="sub" style="margin:0">Applicants must join these groups before they can submit the application form. Leave a field empty to hide it.</p>
           <label>Discord server link<input name="discord" type="url" placeholder="https://discord.gg/..."></label>
           <label>WhatsApp group link<input name="whatsapp" type="url" placeholder="https://chat.whatsapp.com/..."></label>
           <label>Telegram group link<input name="telegram" type="url" placeholder="https://t.me/..."></label>
-          <button class="btn" type="submit">Save links</button><div id="smsg" class="cmsg" role="status"></div>
+          <button class="btn" type="submit">Save changes</button><div id="smsg" class="cmsg" role="status"></div>
         </form>
       </div>
     </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </div>
 </div></section>
 </main>
@@ -1028,34 +1131,69 @@ td .vf,td .del{margin:2px}
   function ini(n){return esc(String(n||'?').trim().charAt(0).toUpperCase()||'?')}
   function rel(v){if(!v)return '';var s=(Date.now()-v)/1000;if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' hr ago';if(s<604800)return Math.floor(s/86400)+' days ago';return new Date(v).toLocaleDateString()}
   function hit(e,q,keys){if(!q)return true;q=q.toLowerCase();return keys.some(function(k){return String(e[k]||'').toLowerCase().indexOf(q)>-1})}
-  function delBtn(c,r){var a=' data-c="'+c+'" data-id="'+esc(r.doc)+'" data-i="'+r.i+'" type="button"';return (c==='applications'?'<button class="vf"'+a+'>'+(r.e.verified?'Unverify':'Verify')+'</button> ':'')+'<button class="del"'+a+'>Delete</button>'}
-  function rlink(r){if(BACKEND&&r&&r.id)return '<button class="vf rv" data-id="'+esc(r.id)+'" type="button">View PDF</button>';return r&&/^[0-9a-f]{32}$/.test(r.id||'')?'<a href="/_blob/'+r.id+'" target="_blank" rel="noopener">View PDF</a>':'<span style="color:var(--muted)">Not uploaded</span>'}
+  var LOADED=false,PAGE={a:10,m:10},FILT={st:''},tt=null;
+  function toast(m,bad){var e=$('toast');e.textContent=m;e.classList.toggle('bad',!!bad);e.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){e.classList.remove('show')},3200)}
+  function empty(ic,h,p){return '<div class="empty"><div class="eic">'+ic+'</div><b>'+h+'</b><p>'+p+'</p></div>'}
+  function skel(n){var s='';for(var i=0;i<n;i++)s+='<div class="sk"></div>';return s}
+  function delBtn(c,r){return '<button class="del" data-c="'+c+'" data-id="'+esc(r.doc)+'" data-i="'+r.i+'" type="button">Delete</button>'}
+  function rlink(r){if(BACKEND&&r&&r.id)return '<button class="vf rv" data-id="'+esc(r.id)+'" type="button">View PDF</button>';return '<span class="nores">No resume</span>'}
   function lnk(v){return /^https?:\/\//i.test(v||'')?'<a href="'+esc(v)+'" target="_blank" rel="noopener">'+esc(v)+'</a>':esc(v)}
   function fld(l,v){return '<div><small>'+l+'</small>'+(v||'—')+'</div>'}
+  var KEYS=['name','email','phone','role','qual','college','city','skills','branch','code'];
+  function appBase(){var q=$('aq').value.trim(),r=$('ar').value;return D.applications.filter(function(x){return hit(x.e,q,KEYS)&&(!r||x.e.role===r)})}
+  function arow(x){
+    var e=x.e,j=(e.joined||[]).map(function(k){return typeof k==='string'?k:k.p+' ('+k.h+')'}).join(', ');
+    return '<article class="arow" data-id="'+esc(x.doc)+'">'
+     +'<div class="ar-main"><span class="dav">'+ini(e.name)+'</span><div class="ar-id"><div class="ar-nm"><button class="vw" type="button" title="Show details">'+esc(e.name)+'</button>'+(e.verified?'<span class="vbadge">✓ Verified</span>':'')+'</div><a class="ar-em" href="mailto:'+esc(e.email)+'">'+esc(e.email)+'</a><small>'+esc(e.phone)+(e.city?' · '+esc(e.city):'')+'</small></div></div>'
+     +'<div class="ar-role"><span class="chip2">'+esc(e.role)+'</span><small>'+esc(e.duration)+(e.qual?' · '+esc(e.qual):'')+'</small><small class="ar-col">'+esc(e.college)+'</small></div>'
+     +'<div class="ar-stat">'+statusSel(e)+'<small title="'+esc(new Date(e.at||0).toLocaleString())+'">Applied '+rel(e.at)+'</small></div>'
+     +'<div class="ar-act">'+rlink(e.resume)+'<button class="vf" data-c="applications" data-id="'+esc(x.doc)+'" data-i="0" type="button">'+(e.verified?'Unverify':'Verify')+'</button>'+delBtn('applications',x)+'</div>'
+     +'<div class="ar-det" hidden><div class="dgrid">'+fld('Tracking ID',esc(e.code))+fld('Branch',esc(e.branch))+fld('Year / status',esc(e.year))+fld('Skills',esc(e.skills))+fld('Link',lnk(e.link))+fld('Why this internship',esc(e.why))+fld('Communities joined',esc(j))+fld('Submitted',esc(new Date(e.at||0).toLocaleString()))+'</div></div></article>';
+  }
   function renderApps(){
-    var q=$('aq').value.trim(),r=$('ar').value,list=D.applications.filter(function(x){return hit(x.e,q,['name','email','phone','role','qual','college','city','skills','branch','code'])&&(!r||x.e.role===r)});
+    if(!LOADED){$('arows').innerHTML=skel(4);return}
+    var base=appBase(),so=$('as').value,list=base.filter(function(x){return !FILT.st||x.e.status===FILT.st});
+    list.sort(so==='old'?function(a,b){return (a.e.at||0)-(b.e.at||0)}:so==='name'?function(a,b){return String(a.e.name).localeCompare(String(b.e.name))}:function(a,b){return (b.e.at||0)-(a.e.at||0)});
+    var shown=list.slice(0,PAGE.a);
     $('ac').textContent=list.length;
-    $('arows').innerHTML=list.map(function(x){var e=x.e;
-      return '<tr><td><div class="nm"><span class="dav">'+ini(e.name)+'</span><button class="vw" type="button" title="Show details">'+esc(e.name)+'</button>'+(e.verified?' <span class="chip2" style="background:color-mix(in srgb,#2ED47A 22%,transparent)">✓ Verified</span>':'')+'</div></td><td><a href="mailto:'+esc(e.email)+'">'+esc(e.email)+'</a><br><small>'+esc(e.phone)+'</small></td><td>'+esc(e.qual)+'<br><small>'+esc(e.college)+'</small></td><td><span class="chip2">'+esc(e.role)+'</span><br><small>'+esc(e.duration)+'</small>'+(BACKEND?'<br>'+statusSel(e):'')+'</td><td>'+rlink(e.resume)+'</td><td title="'+esc(new Date(e.at||0).toLocaleString())+'">'+rel(e.at)+'</td><td>'+delBtn('applications',x)+'</td></tr>'+
-      '<tr class="dr" hidden><td colspan="7"><div class="dgrid">'+fld('City',esc(e.city))+fld('Branch',esc(e.branch))+fld('Year / status',esc(e.year))+fld('Skills',esc(e.skills))+fld('Link',lnk(e.link))+fld('Communities joined',esc((e.joined||[]).map(function(j){return typeof j==='string'?j:j.p+' ('+j.h+')'}).join(', ')))+fld('Status',e.verified?'✓ Verified':'Not verified yet')+fld('Why this internship',esc(e.why))+fld('Tracking ID',esc(e.code))+fld('Submitted',esc(new Date(e.at||0).toLocaleString()))+'</div></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">No applications found.</td></tr>';
+    $('schips').innerHTML=[['','All']].concat(STAT).map(function(s){var n=s[0]?base.filter(function(x){return x.e.status===s[0]}).length:base.length;return '<button type="button" class="sc'+(FILT.st===s[0]?' on':'')+'" data-s="'+s[0]+'">'+s[1]+'<em>'+n+'</em></button>'}).join('');
+    $('arows').innerHTML=shown.map(arow).join('')||empty('🎓','No applications found','Try a different search or filter.');
+    var more=$('amore');more.hidden=list.length<=shown.length;more.textContent='Show more ('+(list.length-shown.length)+' remaining)';
   }
   function renderMsgs(){
-    var q=$('mq').value.trim(),s=$('ms').value,list=D.messages.filter(function(x){return hit(x.e,q,['name','email','phone','subject','message'])&&(!s||x.e.subject===s)});
+    if(!LOADED){$('mlist').innerHTML=skel(3);return}
+    var q=$('mq').value.trim(),s=$('ms').value,list=D.messages.filter(function(x){return hit(x.e,q,['name','email','phone','subject','message'])&&(!s||x.e.subject===s)}),shown=list.slice(0,PAGE.m);
     $('mcnt').textContent=list.length;
-    $('mlist').innerHTML=list.map(function(x){var e=x.e,sub=encodeURIComponent('Re: '+(e.subject||'Your message to Apex Lark'));
-      return '<article class="mcard"><div class="top"><div class="nm"><span class="dav">'+ini(e.name)+'</span><b>'+esc(e.name)+'</b></div><span class="chip2">'+esc(e.subject)+'</span><span class="when" title="'+esc(new Date(e.at||0).toLocaleString())+'">'+rel(e.at)+'</span></div><p>'+esc(e.message)+'</p><div class="act"><a class="rp" href="mailto:'+esc(e.email)+'?subject='+sub+'">Reply by email</a><a href="mailto:'+esc(e.email)+'">'+esc(e.email)+'</a>'+(e.phone?'<a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a>':'')+delBtn('messages',x)+'</div></article>'}).join('')||'<div class="empty">No messages found.</div>';
+    $('mlist').innerHTML=shown.map(function(x){var e=x.e,sub=encodeURIComponent('Re: '+(e.subject||'Your message to Apex Lark'));
+      return '<article class="mcard"><div class="top"><div class="nm"><span class="dav">'+ini(e.name)+'</span><b>'+esc(e.name)+'</b></div><span class="chip2">'+esc(e.subject)+'</span><span class="when" title="'+esc(new Date(e.at||0).toLocaleString())+'">'+rel(e.at)+'</span></div><p>'+esc(e.message)+'</p><div class="act"><a class="rp" href="mailto:'+esc(e.email)+'?subject='+sub+'">Reply by email</a><a href="mailto:'+esc(e.email)+'">'+esc(e.email)+'</a>'+(e.phone?'<a href="tel:'+esc(e.phone)+'">'+esc(e.phone)+'</a>':'')+delBtn('messages',x)+'</div></article>'}).join('')||empty('✉️','No messages found','New messages from the Contact page will appear here.');
+    var more=$('mmore');more.hidden=list.length<=shown.length;more.textContent='Show more ('+(list.length-shown.length)+' remaining)';
   }
   function renderOver(){
     var A=D.applications,M=D.messages;
     $('k1').textContent=A.length;$('k2').textContent=A.filter(function(x){return isToday(x.e.at)}).length;$('k3').textContent=M.length;$('k4').textContent=M.filter(function(x){return isToday(x.e.at)}).length;
     var cnt=ROLES.map(function(r){return A.filter(function(x){return x.e.role===r}).length}),mx=Math.max.apply(null,cnt.concat([1]));
     $('bars').innerHTML=ROLES.map(function(r,i){return '<div class="bar"><span>'+esc(r.replace(' Intern',''))+'</span><span class="t"><i style="width:'+Math.round(cnt[i]/mx*100)+'%"></i></span><b>'+cnt[i]+'</b></div>'}).join('');
+    var pc=STAT.map(function(s){return A.filter(function(x){return x.e.status===s[0]}).length}),pm=Math.max.apply(null,pc.concat([1]));
+    $('pipe').innerHTML=STAT.map(function(s,i){return '<div class="bar p-'+s[0]+'"><span>'+s[1]+'</span><span class="t"><i style="width:'+Math.round(pc[i]/pm*100)+'%"></i></span><b>'+pc[i]+'</b></div>'}).join('');
     var all=A.map(function(x){return {k:'a',e:x.e}}).concat(M.map(function(x){return {k:'m',e:x.e}})).sort(function(a,b){return (b.e.at||0)-(a.e.at||0)}).slice(0,6);
-    $('recent').innerHTML=all.map(function(x){return '<li><span class="k'+(x.k==='m'?' m':'')+'">'+(x.k==='a'?'Application':'Message')+'</span><span>'+esc(x.e.name)+(x.k==='a'?' · '+esc(x.e.role):' · '+esc(x.e.subject))+'</span><span style="margin-left:auto;color:var(--muted)">'+rel(x.e.at)+'</span></li>'}).join('')||'<li class="empty" style="display:block">No activity yet.</li>';
+    $('recent').innerHTML=all.map(function(x){return '<li><span class="k'+(x.k==='m'?' m':'')+'">'+(x.k==='a'?'Application':'Message')+'</span><span class="rt">'+esc(x.e.name)+(x.k==='a'?' · '+esc(x.e.role):' · '+esc(x.e.subject))+'</span><span class="rw">'+rel(x.e.at)+'</span></li>'}).join('')||'<li class="empty" style="display:block">No activity yet.</li>';
   }
   function renderAll(){$('ca').textContent=D.applications.length;$('cm').textContent=D.messages.length;renderApps();renderMsgs();renderOver()}
   function stop(){unsubs.forEach(function(u){try{u()}catch(x){}});unsubs=[]}
-  function refresh(first){var st=$('astat');if(first===true)st.textContent='Loading…';return api({action:'list'}).then(function(j){st.textContent='';D.applications=(j.applications||[]).map(function(e){return {e:e,doc:e.id,i:0}});D.messages=(j.messages||[]).map(function(e){return {e:e,doc:e.id,i:0}});renderAll()},function(err){if(err&&err.error==='auth'){TOKEN='';AUTH=false;show()}else st.textContent='Could not load data. Check your internet connection.'})}
+  function refresh(first){
+    var st=$('astat');
+    if(first===true&&!LOADED){renderApps();renderMsgs()}
+    return api({action:'list'}).then(function(j){
+      LOADED=true;st.textContent='';
+      D.applications=(j.applications||[]).map(function(e){return {e:e,doc:e.id,i:0}});
+      D.messages=(j.messages||[]).map(function(e){return {e:e,doc:e.id,i:0}});
+      $('upd').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      renderAll();
+    },function(err){
+      if(err&&err.error==='auth'){TOKEN='';AUTH=false;LOADED=false;$('lerr').textContent='Your session expired. Please sign in again.';show()}
+      else{st.innerHTML='Could not load data. Check your internet connection. <button id="retry" class="vf" type="button">Retry</button>'}
+    });
+  }
   if(BACKEND)setInterval(function(){if(authed())refresh()},30000);
   function load(){
     var st=$('astat');
@@ -1089,18 +1227,35 @@ var fails=0,lockUntil=0;
       else{fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0;er.textContent='Too many attempts. Please wait 30 seconds.'}else{er.textContent='Wrong username or password.'}shake()}
     },function(){er.textContent='Login is not available in this browser. Please try another browser.'}).then(function(){b.disabled=false;b.classList.remove('ld')});
   });
-  $('lout').addEventListener('click',function(){AUTH=false;TOKEN='';if(sb)sb.auth.signOut();try{sessionStorage.removeItem('al')}catch(x){}stop();D={applications:[],messages:[]};$('lf').reset();show()});
+  $('lout').addEventListener('click',function(){AUTH=false;TOKEN='';LOADED=false;if(sb)sb.auth.signOut();try{sessionStorage.removeItem('al')}catch(x){}stop();D={applications:[],messages:[]};$('lf').reset();show()});
   document.querySelectorAll('.dn').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v;document.querySelectorAll('.dn').forEach(function(x){x.classList.toggle('on',x===b)});['overview','applications','messages','settings'].forEach(function(k){$('v-'+k).hidden=k!==v})})});
   ['aq','ar'].forEach(function(i){$(i).addEventListener('input',renderApps)});
   ['mq','ms'].forEach(function(i){$(i).addEventListener('input',renderMsgs)});
   dash.addEventListener('click',function(e){
-    var v=e.target.closest('.vw');if(v){var rr=v.closest('tr').nextElementSibling;rr.hidden=!rr.hidden;return}
-    var rv=e.target.closest('.rv');if(rv){openResume(rv.dataset.id);return}
-    var f=e.target.closest('.vf[data-c]');if(f){upd(f.dataset.c,f.dataset.id,+f.dataset.i,function(it){it.verified=!it.verified;return it}).catch(failMsg);return}
-    var b=e.target.closest('.del');if(!b)return;
+    var T=e.target;
+    if(T.closest('#retry')){refresh(true);return}
+    var sc=T.closest('.sc');if(sc){FILT.st=sc.dataset.s;PAGE.a=10;renderApps();return}
+    var v=T.closest('.vw');if(v){var d=v.closest('.arow').querySelector('.ar-det');d.hidden=!d.hidden;return}
+    var rv=T.closest('.rv');if(rv){openResume(rv.dataset.id);return}
+    var f=T.closest('.vf[data-c]');
+    if(f){var id=f.dataset.id,x=D.applications.filter(function(y){return y.doc===id})[0];if(!x)return;var nv=!x.e.verified;x.e.verified=nv;renderApps();
+      api({action:'verify',id:id,verified:nv}).then(function(){toast(nv?'Marked as verified':'Verification removed')},function(){x.e.verified=!nv;renderApps();toast('Could not update. Please try again.',true)});return}
+    var b=T.closest('.del');if(!b)return;
     if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again to delete';b.classList.add('arm');setTimeout(function(){b.dataset.arm='';b.textContent='Delete';b.classList.remove('arm')},3500);return}
-    del(b.dataset.c,b.dataset.id,+b.dataset.i).catch(failMsg);
+    del(b.dataset.c,b.dataset.id,+b.dataset.i).then(function(){toast('Deleted')},function(){toast('Could not delete. Please try again.',true)});
   });
+  dash.addEventListener('change',function(e){
+    var s=e.target.closest('.ssel');if(!s)return;
+    var id=s.dataset.id,x=D.applications.filter(function(y){return y.doc===id})[0];if(!x)return;
+    var old=x.e.status;x.e.status=s.value;renderOver();
+    api({action:'status',id:id,status:s.value}).then(function(){toast('Status updated. The candidate is notified by email.');return refresh()},function(){x.e.status=old;renderAll();toast('Could not update the status. Please try again.',true)});
+  });
+  $('amore').addEventListener('click',function(){PAGE.a+=10;renderApps()});
+  $('mmore').addEventListener('click',function(){PAGE.m+=10;renderMsgs()});
+  $('rfs').addEventListener('click',function(){var b=this;b.disabled=true;refresh(true).then(function(){b.disabled=false;toast('Data refreshed')})});
+  $('as').addEventListener('input',renderApps);
+  ['aq','ar'].forEach(function(i){$(i).addEventListener('input',function(){PAGE.a=10})});
+  ['mq','ms'].forEach(function(i){$(i).addEventListener('input',function(){PAGE.m=10})});
   $('sf').addEventListener('submit',function(e){e.preventDefault();var f=e.target,m=$('smsg'),o={updated:Date.now(),closed:!f.elements.open.checked},bad=false;
     ['discord','whatsapp','telegram'].forEach(function(k){var v=f.elements[k].value.trim();if(v&&!/^https:\/\//i.test(v))bad=true;o[k]=v});
     if(bad){m.textContent='Links must start with https://';return}
@@ -1120,7 +1275,7 @@ var fails=0,lockUntil=0;
       var label=rej?'Not selected this time':TSTEPS[i]?TSTEPS[i][1]:'Received',msg=rej?'Thank you for applying. You were not selected this time. You are welcome to apply again in the future.':(TSTEPS[i]?TSTEPS[i][2]:'');
       var icon=rej?'\ud83d\udcac':(x.status==='selected'?'\ud83c\udf89':'\u23f3');
       return '<article class="trk2'+(x.status==='selected'?' sel':'')+(rej?' rej':'')+'"><div class="trtop"><div><small>Application</small><h3>'+esc(x.role)+'</h3><span class="chip2">'+esc(x.duration)+'</span></div><div class="tid"><small>Tracking ID</small><b>'+esc(x.tracking_code)+'</b></div></div>'
-        +(rej?'':'<div class="tprog"><div class="tbar"><i style="width:'+pct+'%"></i></div><span>'+pct+'% complete</span></div>')
+        +(rej?'':'<div class="tprog"><div class="pgbar"><i style="width:'+pct+'%"></i></div><span>'+pct+'% complete</span></div>')
         +'<ol class="tl">'+li+'</ol><div class="tnote"><b>'+icon+' '+esc(label)+'</b><p>'+esc(msg)+'</p></div>'
         +'<div class="tfoot"><span>Applied '+esc(fdate(x.created_at))+'</span><span>Last updated '+esc(fdate(x.updated_at,true))+'</span><a href="mailto:support.apexlark@gmail.com?subject='+encodeURIComponent('Application '+x.tracking_code)+'">Contact support</a></div></article>';
     }).join('');
@@ -1133,7 +1288,6 @@ var fails=0,lockUntil=0;
     api(args).then(function(j){var rows=j.rows||[];if(!rows.length)m.textContent='No application found. Please check your details and try again.';else renderTrack(rows)},function(err){m.textContent=err&&err.error?'Something went wrong. Please try again.':'Cannot reach the server. Check your internet connection.'}).then(function(){b.classList.remove('ld');b.disabled=false});
   });
   try{var sc=localStorage.getItem('al_track');if(sc)$('tf').elements.tcode.value=sc}catch(x){}
-  dash.addEventListener('change',function(e){var s=e.target.closest('.ssel');if(!s)return;var st=$('astat');st.textContent='Updating status…';api({action:'status',id:s.dataset.id,status:s.value}).then(function(){st.textContent='Status updated. The candidate gets an email.';return refresh()},failMsg)});
   var SL={};STAT.forEach(function(s){SL[s[0]]=s[1]});
   function dstr(v){return v?new Date(v).toISOString().slice(0,16).replace('T',' '):''}
   $('csva').addEventListener('click',function(){csv(D.applications.map(function(x){return x.e}),[[function(e){return dstr(e.at)},'Submitted'],[function(e){return e.code},'Tracking ID'],[function(e){return e.name},'Name'],[function(e){return e.email},'Email'],[function(e){return e.phone},'Phone'],[function(e){return e.city},'City'],[function(e){return e.qual},'Qualification'],[function(e){return e.college},'College'],[function(e){return e.branch},'Branch'],[function(e){return e.year},'Year'],[function(e){return e.role},'Role'],[function(e){return e.duration},'Duration'],[function(e){return e.skills},'Skills'],[function(e){return e.link},'Link'],[function(e){return e.why},'Why'],[function(e){return (e.joined||[]).map(function(j){return typeof j==='string'?j:j.p+' ('+j.h+')'}).join('; ')},'Communities joined'],[function(e){return SL[e.status]||e.status},'Status'],[function(e){return e.verified?'Yes':'No'},'Verified'],[function(e){return e.resume?'Uploaded':'No'},'Resume']],'apex-lark-applications.csv')});
