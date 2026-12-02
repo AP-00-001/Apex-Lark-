@@ -432,6 +432,31 @@ td .vf,td .del{margin:2px}
 body[data-pg="recruiters"] .rbk{display:inline-block}
 body[data-pg="recruiters"] footer,body[data-pg="recruiters"] .cbtn,body[data-pg="recruiters"] .ctip,body[data-pg="recruiters"] .cbox{display:none!important}
 body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .btn.sm,body[data-pg="recruiters"] header .mwrap{display:none}
+.eyebrow{display:inline-block;background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.tmhead h2{max-width:20ch}
+.tmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:40px}
+.tmc{--c1:var(--blue);--c2:var(--cyan);position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:40px 24px 26px;text-align:center;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s;animation:tmin .6s backwards}
+.tmc::before{content:"";position:absolute;inset:0 0 auto 0;height:96px;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:.16}
+.tmc:hover{transform:translateY(-8px);border-color:var(--c1);box-shadow:0 30px 50px -30px var(--c1)}
+@keyframes tmin{from{opacity:0;transform:translateY(24px)}}
+.tph{position:relative;width:124px;height:124px;margin:0 auto 18px;border-radius:50%}
+.tph::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c1))}
+.tmc:hover .tph::before{animation:rot 4s linear infinite}
+.tph img,.tph .tin{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);border-radius:50%;object-fit:cover;background:var(--card)}
+.tph .tin{display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;font:800 46px Poppins,sans-serif}
+.tmc h3{font-size:23px;position:relative}
+.trole{position:relative;display:inline-block;margin:8px 0 12px;padding:4px 14px;border-radius:999px;font-weight:600;font-size:13px;background:color-mix(in srgb,var(--c1) 14%,transparent);color:var(--c1)}
+.tbio{position:relative;color:var(--muted);font-size:15px;margin:0 0 6px}
+.tsoc{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.tsoc a{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted);transition:color .2s,border-color .2s,transform .2s}
+.tsoc a:hover{color:var(--c1);border-color:var(--c1);transform:translateY(-3px)}
+.tsoc svg{width:17px;height:17px}
+.tmcta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:44px;padding:30px 34px;border-radius:28px;background:linear-gradient(120deg,#0B3FA8,var(--blue) 55%,var(--cyan));color:#fff}
+.tmcta h3{font-size:24px;color:#fff}
+.tmcta p{margin:6px 0 0;color:#E3F4FF}
+.tmcta .btn{background:var(--sun);color:#0B1B33;box-shadow:none}
+.tmbtns{display:flex;gap:10px;flex-wrap:wrap}
+.tmcta .ghost{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.4)}
 .tfm{max-width:520px}
 .tres{max-width:760px}
 .trk{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:16px;animation:pin .4s}
@@ -599,6 +624,15 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
 .sform textarea:focus,.sform select:focus,.sform input:focus{border-color:var(--blue);outline:none}
 @media (max-width:640px){.sform .two{grid-template-columns:1fr}}
 @media (max-width:900px){.dnav{grid-template-columns:repeat(6,1fr)!important}.dn{font-size:10.5px!important;padding:7px 2px!important}.dn em{right:calc(50% - 22px)!important}}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.stb{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 18px;border-radius:999px;font:600 15px "DM Sans",sans-serif;cursor:pointer}
+.stb.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tmprev img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
+.mic.thumb{overflow:hidden;font:700 18px Poppins,sans-serif;color:var(--blue)}
+.mic.thumb img{width:100%;height:100%;object-fit:cover}
+.mv{display:flex;gap:6px}
+.xed:disabled{opacity:.35;cursor:not-allowed}
+@media (max-width:900px){.dnav{grid-template-columns:repeat(5,1fr)!important}.dn{font-size:11px!important}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -702,13 +736,13 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
 </div></section>
 
 <section id="team" data-page="team"><div class="wrap">
-  <h2 class="reveal">Meet our team</h2>
-  <p class="sub reveal">The people who guide you through your internship.</p>
-  <div class="team">
-    <article class="person reveal"><div class="av" aria-hidden="true">V</div><h3>Vishnu</h3><span class="role">Founder &amp; CEO</span></article>
-    <article class="person p2 reveal"><div class="av" aria-hidden="true">S</div><h3>Sanjivani</h3><span class="role">HR Manager</span></article>
-    <article class="person p3 reveal"><div class="av" aria-hidden="true">K</div><h3>Kiran</h3><span class="role">Team Leader</span></article>
+  <div class="tmhead reveal"><span class="eyebrow">Our team</span><h2>The people behind Apex Lark</h2><p class="sub">Meet the team that guides every intern from the first task to the final project.</p></div>
+  <div id="tmgrid" class="tmgrid">
+    <article class="tmc" style="--c1:#0A6CFF;--c2:#00B8D9;animation-delay:0ms"><div class="tph"><span class="tin">V</span></div><h3>Vishnu</h3><span class="trole">Founder &amp; CEO</span><p class="tbio">Leads Apex Lark’s vision and makes sure every intern gets real, practical experience.</p></article>
+    <article class="tmc" style="--c1:#14C8B0;--c2:#0A6CFF;animation-delay:90ms"><div class="tph"><span class="tin">S</span></div><h3>Sanjivani</h3><span class="trole">HR Manager</span><p class="tbio">Looks after hiring, onboarding and support for every intern.</p></article>
+    <article class="tmc" style="--c1:#E69500;--c2:#FF5D73;animation-delay:180ms"><div class="tph"><span class="tin">K</span></div><h3>Kiran</h3><span class="trole">Team Leader</span><p class="tbio">Guides interns through their tasks and projects, week by week.</p></article>
   </div>
+  <div class="tmcta reveal"><div><h3>Want to grow with us?</h3><p>Join our next internship batch and learn by building real projects.</p></div><span class="tmbtns"><a class="btn" href="#apply">Apply for internship</a><a class="ghost" href="#jobs">View jobs</a></span></div>
 </div></section>
 
 <section id="contactus" data-page="contact"><div class="wrap">
@@ -850,8 +884,7 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
         <button class="dn on" data-v="overview" type="button"><span>📊</span>Overview</button>
         <button class="dn" data-v="applications" type="button"><span>🎓</span>Applications<em id="ca">0</em></button>
         <button class="dn" data-v="messages" type="button"><span>✉️</span>Messages<em id="cm">0</em></button>
-        <button class="dn" data-v="domains" type="button"><span>🧩</span>Domains</button>
-        <button class="dn" data-v="jobs" type="button"><span>💼</span>Jobs</button>
+        <button class="dn" data-v="content" type="button"><span>📝</span>Content</button>
         <button class="dn" data-v="settings" type="button"><span>⚙️</span>Settings</button>
       </nav>
       <button id="lout" class="ghost lo" type="button">Log out</button>
@@ -892,7 +925,9 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
         <button id="mmore" class="ghost more" type="button" hidden>Show more</button>
       </div>
 
-      <div id="v-domains" class="dv" hidden>
+      <div id="v-content" class="dv" hidden>
+        <div class="subtabs" role="tablist"><button type="button" class="stb on" data-s="domains">🧩 Domains</button><button type="button" class="stb" data-s="jobs">💼 Jobs</button><button type="button" class="stb" data-s="team">👥 Team</button></div>
+      <div id="c-domains" class="cp">
         <div class="tbar"><h3>Internship domains <span id="dcnt">0</span></h3></div>
         <form id="df" class="panel sform" novalidate>
           <h3 id="dft">Add a new domain</h3>
@@ -906,7 +941,7 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
         <div id="dlist" class="mlist" style="margin-top:16px"></div>
       </div>
 
-      <div id="v-jobs" class="dv" hidden>
+      <div id="c-jobs" class="cp" hidden>
         <div class="tbar"><h3>Job opportunities <span id="jcnt">0</span></h3></div>
         <form id="jf" class="panel sform wide" novalidate>
           <h3 id="jft">Post a new job</h3>
@@ -930,6 +965,27 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
           <div id="jmsg" class="cmsg" role="status"></div>
         </form>
         <div id="jmlist" class="mlist" style="margin-top:16px"></div>
+      </div>
+
+      <div id="c-team" class="cp" hidden>
+        <div class="tbar"><h3>Team members <span id="tmcnt">0</span></h3></div>
+        <form id="tmf" class="panel sform" novalidate>
+          <h3 id="tmft">Add a team member</h3>
+          <input type="hidden" name="tmid">
+          <label>Name *<input name="tmname" maxlength="80" placeholder="e.g. Vishnu" required></label>
+          <label>Role *<input name="tmrole" maxlength="80" placeholder="e.g. Founder &amp; CEO" required></label>
+          <label>Short bio<textarea name="tmbio" rows="2" maxlength="300" placeholder="One or two lines about this person"></textarea></label>
+          <div class="two">
+            <label>LinkedIn link (optional)<input name="tmlink" type="url" maxlength="300" placeholder="https://www.linkedin.com/in/..."></label>
+            <label>Email (optional)<input name="tmmail" type="email" maxlength="120" placeholder="name@example.com"></label>
+          </div>
+          <label>Photo (JPG, PNG or WebP, max 2 MB)<input name="tmphoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <div id="tmprev" class="tmprev" hidden></div>
+          <div class="fbtns"><button class="btn" type="submit" id="tmsave">Add member</button><button type="button" class="ghost" id="tmcancel" hidden>Cancel</button></div>
+          <div id="tmmsg" class="cmsg" role="status"></div>
+        </form>
+        <div id="tmlist" class="mlist" style="margin-top:16px"></div>
+      </div>
       </div>
 
       <div id="v-settings" class="dv" hidden>
@@ -1007,6 +1063,7 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
   function mapMsg(r){return {id:r.id,at:ms(r),name:r.name,email:r.email,phone:r.phone,subject:r.subject,message:r.message}}
   function net(e){if(e&&/fetch|network|failed/i.test(e.message||''))throw new TypeError('net')}
   function chk(r){if(r.error){net(r.error);throw ER('server')}return {ok:true}}
+  function phUrl(p){return p?SB_URL+'/storage/v1/object/public/team/'+p:''}
   function uid(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(36).slice(2)}
   var STAT=[['received','Received'],['resume_review','Resume reviewed'],['exam','Exam'],['interview','Interview'],['selected','Selected'],['rejected','Not selected']];
   function statusSel(e){return '<select class="ssel" data-id="'+esc(e.id)+'" aria-label="Application status">'+STAT.map(function(s){return '<option value="'+s[0]+'"'+(e.status===s[0]?' selected':'')+'>'+s[1]+'</option>'}).join('')+'</select>'}
@@ -1023,12 +1080,13 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
     }
     if(a==='message')return sb.from('messages').insert({name:d.name,email:d.email,phone:d.phone,subject:d.subject,message:d.message}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true}});
     if(a==='login')return sb.auth.signInWithPassword({email:b.user,password:b.pass}).then(function(r){if(r.error){net(r.error);throw ER(/rate|too many|limit/i.test(r.error.message||'')?'locked':'bad')}TOKEN='sb';return {ok:true,token:'sb'}});
+    if(a==='team')return sb.from('team_members').select('*').eq('active',true).order('sort',{ascending:true}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,team:(r.data||[]).map(function(m){m.photo=phUrl(m.photo_path);return m})}});
     if(a==='domains')return sb.from('domains').select('*').eq('active',true).order('sort',{ascending:true}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,domains:r.data||[]}});
     if(a==='jobs')return sb.from('jobs').select('*').eq('active',true).order('created_at',{ascending:false}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,jobs:r.data||[]}});
     if(a==='track')return sb.rpc('track_application',{p_code:b.code||null,p_email:b.email||null,p_phone:b.phone||null}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,rows:r.data||[]}});
     return sb.auth.getSession().then(function(s){
       if(!(s&&s.data&&s.data.session))throw ER('auth');
-      if(a==='list')return Promise.all([sb.from('applications').select('*').order('created_at',{ascending:false}),sb.from('messages').select('*').order('created_at',{ascending:false}),sb.from('domains').select('*').order('sort',{ascending:true}),sb.from('jobs').select('*').order('created_at',{ascending:false})]).then(function(rs){if(rs[0].error||rs[1].error){net(rs[0].error||rs[1].error);throw ER('server')}return {ok:true,applications:rs[0].data.map(mapApp),messages:rs[1].data.map(mapMsg),domains:rs[2].error?[]:rs[2].data,jobs:rs[3].error?[]:rs[3].data}});
+      if(a==='list')return Promise.all([sb.from('applications').select('*').order('created_at',{ascending:false}),sb.from('messages').select('*').order('created_at',{ascending:false}),sb.from('domains').select('*').order('sort',{ascending:true}),sb.from('jobs').select('*').order('created_at',{ascending:false}),sb.from('team_members').select('*').order('sort',{ascending:true})]).then(function(rs){if(rs[0].error||rs[1].error){net(rs[0].error||rs[1].error);throw ER('server')}return {ok:true,applications:rs[0].data.map(mapApp),messages:rs[1].data.map(mapMsg),domains:rs[2].error?[]:rs[2].data,jobs:rs[3].error?[]:rs[3].data,team:rs[4].error?[]:rs[4].data}});
       if(a==='verify')return sb.from('applications').update({verified:!!b.verified}).eq('id',b.id).then(chk);
       if(a==='status')return sb.from('applications').update({status:b.status}).eq('id',b.id).then(chk);
       if(a==='saveSettings')return sb.from('settings').upsert({key:'community',value:d}).then(chk);
@@ -1037,6 +1095,12 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
         var tb=b.coll==='messages'?'messages':'applications',pr=tb==='applications'?sb.from('applications').select('resume_path').eq('id',b.id).maybeSingle():Promise.resolve({data:null});
         return pr.then(function(r){var rp=r.data&&r.data.resume_path;return sb.from(tb).delete().eq('id',b.id).then(function(x){chk(x);if(rp)sb.storage.from('resumes').remove([rp]);return {ok:true}})});
       }
+      if(a==='team_save'){
+        var trow=Object.assign({},b.row),tf=b.file,tup=Promise.resolve();
+        if(tf){var te=tf.type==='image/png'?'png':tf.type==='image/webp'?'webp':'jpg',tp=uid()+'.'+te;tup=sb.storage.from('team').upload(tp,tf,{contentType:tf.type}).then(function(r){if(r.error)throw ER('upload');trow.photo_path=tp;if(b.oldPhoto)sb.storage.from('team').remove([b.oldPhoto])})}
+        return tup.then(function(){return b.id?sb.from('team_members').update(trow).eq('id',b.id):sb.from('team_members').insert(trow)}).then(chk);
+      }
+      if(a==='team_delete')return sb.from('team_members').select('photo_path').eq('id',b.id).maybeSingle().then(function(r){var rp=r.data&&r.data.photo_path;return sb.from('team_members').delete().eq('id',b.id).then(function(x){chk(x);if(rp)sb.storage.from('team').remove([rp]);return {ok:true}})});
       if(a==='domain_save'||a==='job_save'){var tb2=a==='domain_save'?'domains':'jobs',q2=b.id?sb.from(tb2).update(b.row).eq('id',b.id):sb.from(tb2).insert(b.row);return q2.then(function(r){if(r.error){net(r.error);throw ER(/duplicate|unique/i.test((r.error.code||'')+' '+(r.error.message||''))?'dup':'server')}return {ok:true}})}
       if(a==='domain_delete'||a==='job_delete')return sb.from(a==='domain_delete'?'domains':'jobs').delete().eq('id',b.id).then(chk);
       throw ER('unknown');
@@ -1074,6 +1138,19 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
     }).join('')||'<div class="empty"><div class="eic">💼</div><b>No openings right now</b><p>Please check back soon, or write to support.apexlark@gmail.com.</p></div>';
   }
   function loadJobs(){if(!BACKEND){JOBS=[];renderJobs();return Promise.resolve()}return api({action:'jobs'}).then(function(j){JOBS=j.jobs||[];renderJobs()}).catch(function(){JOBS=[];renderJobs()})}
+  var DEFT=[{name:'Vishnu',role:'Founder & CEO',bio:'Leads Apex Lark’s vision and makes sure every intern gets real, practical experience.'},{name:'Sanjivani',role:'HR Manager',bio:'Looks after hiring, onboarding and support for every intern.'},{name:'Kiran',role:'Team Leader',bio:'Guides interns through their tasks and projects, week by week.'}];
+  var TEAM=DEFT.slice(),TCLR=[['#0A6CFF','#00B8D9'],['#14C8B0','#0A6CFF'],['#E69500','#FF5D73'],['#7C5CFF','#0A6CFF'],['#FF5D73','#FFB020'],['#00B8D9','#14C8B0']];window.AL_TEAM=TEAM;
+  var ICLI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.55-1 1.9-2 3.9-2 4.1 0 4.75 2.7 4.75 6.2V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.6V21h-4z"/></svg>',ICML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+  function renderTeam(){
+    window.AL_TEAM=TEAM;var g=document.getElementById('tmgrid');if(!g)return;
+    g.innerHTML=TEAM.map(function(m,i){
+      var c=TCLR[i%TCLR.length],ini=(m.name||'?').trim().charAt(0).toUpperCase();
+      var ph=m.photo?'<img src="'+eh(m.photo)+'" alt="'+eh(m.name)+'" loading="lazy">':'<span class="tin">'+eh(ini)+'</span>';
+      var soc=(m.linkedin&&/^https?:\/\//i.test(m.linkedin)?'<a href="'+eh(m.linkedin)+'" target="_blank" rel="noopener" aria-label="'+eh(m.name)+' on LinkedIn">'+ICLI+'</a>':'')+(m.email?'<a href="mailto:'+eh(m.email)+'" aria-label="Email '+eh(m.name)+'">'+ICML+'</a>':'');
+      return '<article class="tmc" style="--c1:'+c[0]+';--c2:'+c[1]+';animation-delay:'+(i*90)+'ms"><div class="tph">'+ph+'</div><h3>'+eh(m.name)+'</h3><span class="trole">'+eh(m.role)+'</span>'+(m.bio?'<p class="tbio">'+eh(m.bio)+'</p>':'')+(soc?'<div class="tsoc">'+soc+'</div>':'')+'</article>';
+    }).join('')||'<p class="sub">Our team details are coming soon.</p>';
+  }
+  function loadTeam(){if(!BACKEND)return Promise.resolve();return api({action:'team'}).then(function(j){TEAM=j.team||[];renderTeam()}).catch(function(){})}
   var pages=['home','about','internships','process','team','contact','apply','track','recruiters'],secs=document.querySelectorAll('[data-page]'),navs=document.querySelectorAll('nav a[data-nav]');
   function route(){
     var h=decodeURIComponent((location.hash||'').slice(1))||'home',el=document.getElementById(h),host=el&&el.closest('[data-page]'),pg=host?host.dataset.page:(pages.indexOf(h)>-1?h:'home');
@@ -1289,7 +1366,7 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
     var all=A.map(function(x){return {k:'a',e:x.e}}).concat(M.map(function(x){return {k:'m',e:x.e}})).sort(function(a,b){return (b.e.at||0)-(a.e.at||0)}).slice(0,6);
     $('recent').innerHTML=all.map(function(x){return '<li><span class="k'+(x.k==='m'?' m':'')+'">'+(x.k==='a'?'Application':'Message')+'</span><span class="rt">'+esc(x.e.name)+(x.k==='a'?' · '+esc(x.e.role):' · '+esc(x.e.subject))+'</span><span class="rw">'+rel(x.e.at)+'</span></li>'}).join('')||'<li class="empty" style="display:block">No activity yet.</li>';
   }
-  function renderAll(){$('ca').textContent=D.applications.length;$('cm').textContent=D.messages.length;renderApps();renderMsgs();renderOver();renderDomManage();renderJobManage()}
+  function renderAll(){$('ca').textContent=D.applications.length;$('cm').textContent=D.messages.length;renderApps();renderMsgs();renderOver();renderDomManage();renderJobManage();renderTeamManage()}
   function stop(){unsubs.forEach(function(u){try{u()}catch(x){}});unsubs=[]}
   function refresh(first){
     var st=$('astat');
@@ -1298,7 +1375,7 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
       LOADED=true;st.textContent='';
       D.applications=(j.applications||[]).map(function(e){return {e:e,doc:e.id,i:0}});
       D.messages=(j.messages||[]).map(function(e){return {e:e,doc:e.id,i:0}});
-      D.domains=j.domains||[];D.jobs=j.jobs||[];roleList();renderDomains();
+      D.domains=j.domains||[];D.jobs=j.jobs||[];D.team=j.team||[];roleList();renderDomains();
       $('upd').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
       renderAll();
     },function(err){
@@ -1340,7 +1417,7 @@ var fails=0,lockUntil=0;
     },function(){er.textContent='Login is not available in this browser. Please try another browser.'}).then(function(){b.disabled=false;b.classList.remove('ld')});
   });
   $('lout').addEventListener('click',function(){AUTH=false;TOKEN='';LOADED=false;if(sb)sb.auth.signOut();try{sessionStorage.removeItem('al')}catch(x){}stop();D={applications:[],messages:[]};$('lf').reset();show()});
-  document.querySelectorAll('.dn').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v;document.querySelectorAll('.dn').forEach(function(x){x.classList.toggle('on',x===b)});['overview','applications','messages','domains','jobs','settings'].forEach(function(k){$('v-'+k).hidden=k!==v})})});
+  document.querySelectorAll('.dn').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.v;document.querySelectorAll('.dn').forEach(function(x){x.classList.toggle('on',x===b)});['overview','applications','messages','content','settings'].forEach(function(k){$('v-'+k).hidden=k!==v})})});
   ['aq','ar'].forEach(function(i){$(i).addEventListener('input',renderApps)});
   ['mq','ms'].forEach(function(i){$(i).addEventListener('input',renderMsgs)});
   dash.addEventListener('click',function(e){
@@ -1448,6 +1525,42 @@ var fails=0,lockUntil=0;
   });
   $('jtype').addEventListener('change',renderJobs);
   loadDomains();loadJobs();
+  function renderTeamManage(){
+    var box=$('tmlist');if(!box)return;var L=D.team||[];$('tmcnt').textContent=L.length;
+    box.innerHTML=L.map(function(m,i){
+      var th=m.photo_path?'<img src="'+eh(phUrl(m.photo_path))+'" alt="">':eh((m.name||'?').charAt(0).toUpperCase());
+      return '<article class="mrow"><span class="mic thumb">'+th+'</span><div class="mt"><b>'+eh(m.name)+'</b><small>'+eh(m.role)+'</small></div><div class="mv"><button class="xed tup" data-id="'+eh(m.id)+'" type="button" aria-label="Move up"'+(i===0?' disabled':'')+'>↑</button><button class="xed tdn" data-id="'+eh(m.id)+'" type="button" aria-label="Move down"'+(i===L.length-1?' disabled':'')+'>↓</button></div><label class="sw" title="Show on website"><input type="checkbox" class="tact" data-id="'+eh(m.id)+'"'+(m.active?' checked':'')+'><span>'+(m.active?'Visible':'Hidden')+'</span></label><div class="ar-act"><button class="xed tedit" data-id="'+eh(m.id)+'" type="button">Edit</button><button class="xdel tdel" data-id="'+eh(m.id)+'" type="button">Delete</button></div></article>';
+    }).join('')||empty('👥','No team members yet','Add your first team member with the form above.');
+  }
+  function resetTF(){var f=$('tmf');f.reset();f.elements.tmid.value='';f.dataset.old='';$('tmprev').hidden=true;$('tmprev').innerHTML='';$('tmft').textContent='Add a team member';$('tmsave').textContent='Add member';$('tmcancel').hidden=true}
+  function nextTSort(){var m=0;(D.team||[]).forEach(function(x){if((x.sort||0)>m)m=x.sort});return m+10}
+  $('tmf').elements.tmphoto.addEventListener('change',function(){var f=this.files&&this.files[0],pv=$('tmprev');if(!f){pv.hidden=true;return}pv.innerHTML='<img src="'+URL.createObjectURL(f)+'" alt="Preview">';pv.hidden=false});
+  document.querySelectorAll('.stb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.stb').forEach(function(x){x.classList.toggle('on',x===b)});['domains','jobs','team'].forEach(function(k){$('c-'+k).hidden=k!==b.dataset.s})})});
+  $('tmf').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,x=f.elements,m=$('tmmsg'),name=x.tmname.value.trim(),role=x.tmrole.value.trim(),file=x.tmphoto.files&&x.tmphoto.files[0];
+    if(name.length<2||!role){m.textContent='Please enter the name and role.';return}
+    var lk=x.tmlink.value.trim();if(lk&&!/^https?:\/\//i.test(lk)){m.textContent='The LinkedIn link must start with http:// or https://';return}
+    if(file){if(['image/jpeg','image/png','image/webp'].indexOf(file.type)<0){m.textContent='The photo must be a JPG, PNG or WebP image.';return}if(file.size>2*1024*1024){m.textContent='The photo must be 2 MB or smaller.';return}}
+    var id=x.tmid.value,row={name:name,role:role,bio:x.tmbio.value.trim(),linkedin:lk||null,email:x.tmmail.value.trim()||null};
+    if(!id){row.sort=nextTSort();row.active=true}
+    m.textContent='Saving…';
+    api({action:'team_save',id:id||null,row:row,file:file||null,oldPhoto:f.dataset.old||null}).then(function(){m.textContent='';toast(id?'Team member updated':'Team member added. It is now live on the Team page.');resetTF();return refresh().then(loadTeam)},function(err){m.textContent=err&&err.error==='upload'?'The photo could not be uploaded. Please try again.':'Could not save. Please try again.'});
+  });
+  dash.addEventListener('click',function(e){
+    var T=e.target,b;
+    if(b=T.closest('.tedit')){var d=(D.team||[]).filter(function(y){return y.id===b.dataset.id})[0];if(!d)return;var f=$('tmf'),x=f.elements;x.tmphoto.value='';x.tmid.value=d.id;x.tmname.value=d.name;x.tmrole.value=d.role;x.tmbio.value=d.bio||'';x.tmlink.value=d.linkedin||'';x.tmmail.value=d.email||'';f.dataset.old=d.photo_path||'';var pv=$('tmprev');if(d.photo_path){pv.innerHTML='<img src="'+eh(phUrl(d.photo_path))+'" alt="Current photo">';pv.hidden=false}else{pv.hidden=true}$('tmft').textContent='Edit team member';$('tmsave').textContent='Save changes';$('tmcancel').hidden=false;f.scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(T.closest('#tmcancel')){resetTF();return}
+    if(b=T.closest('.tdel')){arm(b,function(){api({action:'team_delete',id:b.dataset.id}).then(function(){toast('Team member deleted');return refresh().then(loadTeam)},function(){toast('Could not delete. Please try again.',true)})});return}
+    if(b=T.closest('.tup,.tdn')){
+      var L=(D.team||[]).slice(),i=L.map(function(y){return y.id}).indexOf(b.dataset.id),j=T.closest('.tup')?i-1:i+1;if(i<0||j<0||j>=L.length)return;
+      var a1=L[i],a2=L[j],s1=a1.sort,s2=a2.sort;if(s1===s2){s1=j*10+5;s2=i*10+5}
+      api({action:'team_save',id:a1.id,row:{sort:s2}}).then(function(){return api({action:'team_save',id:a2.id,row:{sort:s1}})}).then(function(){return refresh().then(loadTeam)},function(){toast('Could not change the order.',true)});return}
+  });
+  dash.addEventListener('change',function(e){
+    var c=e.target.closest('.tact');if(!c)return;
+    api({action:'team_save',id:c.dataset.id,row:{active:c.checked}}).then(function(){toast(c.checked?'Now visible on the website':'Hidden from the website');return refresh().then(loadTeam)},function(){c.checked=!c.checked;toast('Could not update. Please try again.',true)});
+  });
+  loadTeam();
   var lgi=$('lgimg'),hl=document.querySelector('.logo img');if(lgi&&hl)lgi.src=hl.src;
   show();
 })();
@@ -1483,7 +1596,7 @@ var fails=0,lockUntil=0;
     'Who can apply: students and fresh graduates interested in AI/ML, data or full-stack development.',
     'Contact: email support.apexlark@gmail.com, phone +91 94205 03495.',
     'Registrations: Udyam registration UDYAM-MH-26-1138302 and registered on the National Career Service (NCS) portal.',
-    'Team: Vishnu is Founder and CEO, Sanjivani is HR Manager, Kiran is Team Leader.',
+    'Team: see the Current team list below. The Team page is #team.',
     'Student Portal: selected interns register with their offer-letter details and APL ID, and sign in after admin approval. Team Leaders submit daily reports there.',
     'Track status: candidates check their application stage (received, resume reviewed, exam, interview, selected) on the Track Status page (#track) using their email and phone number.',
     'Social: Instagram apexlark.in, LinkedIn Apex Lark India.'
@@ -1542,6 +1655,7 @@ var fails=0,lockUntil=0;
     var s=' '+q.toLowerCase().replace(/[^a-z0-9\u0900-\u097F\/+ -]/g,' ')+' ',best='fallback',bs=0;
     I.forEach(function(it){var sc=0;it[1].forEach(function(k){if(k.indexOf(' ')>-1){if(s.indexOf(k)>-1)sc+=2}else if(s.indexOf(' '+k+' ')>-1)sc+=1});if(sc>bs){bs=sc;best=it[0]}});
     if(best==='roles'&&window.AL_DOMAINS&&window.AL_DOMAINS.length)return 'We offer '+window.AL_DOMAINS.length+' internship domains: '+window.AL_DOMAINS.map(function(d){return '**'+d.name.replace(/ Intern$/,'')+'**'}).join(', ')+'. [See domains](#internships)';
+    if(best==='team'&&window.AL_TEAM&&window.AL_TEAM.length)return 'Our team: '+window.AL_TEAM.map(function(m){return '**'+m.name+'** ('+m.role+')'}).join(', ')+'. [Meet the team](#team)';
     return (best==='apply'&&window.AL_CLOSED)?A.closed:A[best];
   }
   function scroll(){log.scrollTop=log.scrollHeight}
@@ -1558,7 +1672,7 @@ var fails=0,lockUntil=0;
     return getSample().then(function(s){
       if(!s||aiOff)return local(text);
       var convo=hist.slice(-9,-1).map(function(x){return x.r+': '+x.t}).join('\n');
-      var prompt=PROMPT+'\n\nCurrent internship domains: '+(window.AL_DOMAINS||[]).map(function(d){return d.name}).join(', ')+'\n\nCurrent status: applications are '+(window.AL_CLOSED?'CLOSED. Tell visitors to contact the support team by email.':'open.')+'\n\nConversation so far:\n'+convo+'\nVisitor: '+text+'\nAssistant:';
+      var prompt=PROMPT+'\n\nCurrent internship domains: '+(window.AL_DOMAINS||[]).map(function(d){return d.name}).join(', ')+'\n\nCurrent team: '+(window.AL_TEAM||[]).map(function(m){return m.name+' ('+m.role+')'}).join(', ')+'\n\nCurrent status: applications are '+(window.AL_CLOSED?'CLOSED. Tell visitors to contact the support team by email.':'open.')+'\n\nConversation so far:\n'+convo+'\nVisitor: '+text+'\nAssistant:';
       return s(prompt,{modelTier:'quick',cache:false,onText:function(e){if(e&&e.text&&e.text!=='Thinking...'){m.innerHTML=fmt(e.text);scroll()}}}).then(function(r){var x=(r&&r.text||'').trim();return x||local(text)},function(err){var c=err&&err.code;if(c==='not_granted'){aiOff=true;stat.textContent='Quick answers · replies instantly'}else if(c==='rate_limited'){aiOff=true;setTimeout(function(){aiOff=false},60000)}return local(text)});
     });
   }
