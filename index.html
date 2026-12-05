@@ -634,6 +634,7 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
 .mv{display:flex;gap:6px}
 .xed:disabled{opacity:.35;cursor:not-allowed}
 @media (max-width:900px){.dnav{grid-template-columns:repeat(5,1fr)!important}.dn{font-size:11px!important}}
+.wab{text-decoration:none;display:inline-flex;align-items:center;color:#157A47;border-color:rgba(46,212,122,.5)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -1332,13 +1333,21 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
   function fld(l,v){return '<div><small>'+l+'</small>'+(v||'—')+'</div>'}
   var KEYS=['name','email','phone','role','qual','college','city','skills','branch','code'];
   function appBase(){var q=$('aq').value.trim(),r=$('ar').value;return D.applications.filter(function(x){return hit(x.e,q,KEYS)&&(!r||x.e.role===r)})}
+  function waNum(p){var d=String(p||'').replace(/\D/g,'');if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);if(d.length===10)d='91'+d;return d.length>=11&&d.length<=15?d:''}
+  function trackUrl(c){return window.AL_SITE?window.AL_SITE+'/track/?id='+c:location.href.split('#')[0].split('?')[0]+'?id='+c+'#track'}
+  function waBtn(e){
+    var n=waNum(e.phone);if(!n||!e.code)return '';
+    var lab=(STAT.filter(function(s){return s[0]===e.status})[0]||[0,'Application received'])[1];
+    var msg='Hello '+e.name+', this is Apex Lark. Your application for '+e.role+'. Tracking ID: '+e.code+'. Current status: '+lab+'. Track it here: '+trackUrl(e.code);
+    return '<a class="vf wab" target="_blank" rel="noopener" href="https://wa.me/'+n+'?text='+encodeURIComponent(msg)+'" title="Send the tracking ID and current status on WhatsApp">💬 WhatsApp</a>';
+  }
   function arow(x){
     var e=x.e,j=(e.joined||[]).map(function(k){return typeof k==='string'?k:k.p+' ('+k.h+')'}).join(', ');
     return '<article class="arow" data-id="'+esc(x.doc)+'">'
      +'<div class="ar-main"><span class="dav">'+ini(e.name)+'</span><div class="ar-id"><div class="ar-nm"><button class="vw" type="button" title="Show details">'+esc(e.name)+'</button>'+(e.verified?'<span class="vbadge">✓ Verified</span>':'')+'</div><a class="ar-em" href="mailto:'+esc(e.email)+'">'+esc(e.email)+'</a><small>'+esc(e.phone)+(e.city?' · '+esc(e.city):'')+'</small></div></div>'
      +'<div class="ar-role"><span class="chip2">'+esc(e.role)+'</span><small>'+esc(e.duration)+(e.qual?' · '+esc(e.qual):'')+'</small><small class="ar-col">'+esc(e.college)+'</small></div>'
      +'<div class="ar-stat">'+statusSel(e)+'<small title="'+esc(new Date(e.at||0).toLocaleString())+'">Applied '+rel(e.at)+'</small></div>'
-     +'<div class="ar-act">'+rlink(e.resume)+'<button class="vf" data-c="applications" data-id="'+esc(x.doc)+'" data-i="0" type="button">'+(e.verified?'Unverify':'Verify')+'</button>'+delBtn('applications',x)+'</div>'
+     +'<div class="ar-act">'+rlink(e.resume)+waBtn(e)+'<button class="vf" data-c="applications" data-id="'+esc(x.doc)+'" data-i="0" type="button">'+(e.verified?'Unverify':'Verify')+'</button>'+delBtn('applications',x)+'</div>'
      +'<div class="ar-det" hidden><div class="dgrid">'+fld('Tracking ID',esc(e.code))+fld('Branch',esc(e.branch))+fld('Year / status',esc(e.year))+fld('Skills',esc(e.skills))+fld('Link',lnk(e.link))+fld('Why this internship',esc(e.why))+fld('Communities joined',esc(j))+fld('Submitted',esc(new Date(e.at||0).toLocaleString()))+'</div></div></article>';
   }
   function renderApps(){
@@ -1480,6 +1489,7 @@ var fails=0,lockUntil=0;
     api(args).then(function(j){var rows=j.rows||[];if(!rows.length)m.textContent='No application found. Please check your details and try again.';else renderTrack(rows)},function(err){m.textContent=err&&err.error?'Something went wrong. Please try again.':'Cannot reach the server. Check your internet connection.'}).then(function(){b.classList.remove('ld');b.disabled=false});
   });
   try{var sc=localStorage.getItem('al_track');if(sc)$('tf').elements.tcode.value=sc}catch(x){}
+  (function(){var q=new URLSearchParams(location.search).get('id');if(q){q=q.trim().toUpperCase();if(/^AL-[A-Z0-9]{8}$/.test(q)){$('tf').elements.tcode.value=q;setTimeout(function(){var f=$('tf');if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true}))},400)}}})();
   var SL={};STAT.forEach(function(s){SL[s[0]]=s[1]});
   function dstr(v){return v?new Date(v).toISOString().slice(0,16).replace('T',' '):''}
   $('csva').addEventListener('click',function(){csv(D.applications.map(function(x){return x.e}),[[function(e){return dstr(e.at)},'Submitted'],[function(e){return e.code},'Tracking ID'],[function(e){return e.name},'Name'],[function(e){return e.email},'Email'],[function(e){return e.phone},'Phone'],[function(e){return e.city},'City'],[function(e){return e.qual},'Qualification'],[function(e){return e.college},'College'],[function(e){return e.branch},'Branch'],[function(e){return e.year},'Year'],[function(e){return e.role},'Role'],[function(e){return e.duration},'Duration'],[function(e){return e.skills},'Skills'],[function(e){return e.link},'Link'],[function(e){return e.why},'Why'],[function(e){return (e.joined||[]).map(function(j){return typeof j==='string'?j:j.p+' ('+j.h+')'}).join('; ')},'Communities joined'],[function(e){return SL[e.status]||e.status},'Status'],[function(e){return e.verified?'Yes':'No'},'Verified'],[function(e){return e.resume?'Uploaded':'No'},'Resume']],'apex-lark-applications.csv')});
