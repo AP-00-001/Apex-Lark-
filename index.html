@@ -635,10 +635,31 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
 .xed:disabled{opacity:.35;cursor:not-allowed}
 @media (max-width:900px){.dnav{grid-template-columns:repeat(5,1fr)!important}.dn{font-size:11px!important}}
 .wab{text-decoration:none;display:inline-flex;align-items:center;color:#157A47;border-color:rgba(46,212,122,.5)}
+.annbar{position:relative;z-index:25;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:9px 44px 9px 16px;background:linear-gradient(90deg,#0B3FA8,#0A6CFF 55%,#00B8D9);color:#fff;font-size:15px;font-weight:500;text-align:center;animation:annin .5s}
+@keyframes annin{from{opacity:0;transform:translateY(-100%)}}
+.annbar .anna{background:#FFB020;color:#0B1B33;padding:4px 14px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap}
+.annbar .anna:hover{filter:brightness(1.05)}
+.annx{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.annx:hover{background:rgba(255,255,255,.32)}
+body[data-pg="recruiters"] .annbar{display:none!important}
+.tstgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px;margin-top:36px}
+.tst{--c1:var(--blue);--c2:var(--cyan);position:relative;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:28px 26px 24px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,box-shadow .3s,border-color .3s;animation:tmin .6s backwards;overflow:hidden}
+.tst::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+.tst:hover{transform:translateY(-6px);border-color:var(--c1);box-shadow:0 26px 44px -30px var(--c1)}
+.tq{font:800 64px/0.6 Poppins,sans-serif;color:var(--c1);opacity:.28;height:26px}
+.stars{color:#FFB020;letter-spacing:2px;font-size:18px}
+.stars i{font-style:normal;color:var(--line)}
+.tst blockquote{margin:0;color:var(--ink);font-size:16.5px;line-height:1.65;flex:1}
+.tst figcaption{display:flex;gap:12px;align-items:center;padding-top:6px}
+.tav{position:relative;width:48px;height:48px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;color:#fff;font:700 19px Poppins,sans-serif}
+.tav img{width:100%;height:100%;object-fit:cover;display:block}
+.tmeta b{display:block;font-size:16px}
+.tmeta small{color:var(--muted);font-size:13px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
 <body>
+<div id="annbar" class="annbar" hidden role="region" aria-label="Announcement"><span class="annt"></span><a class="anna" hidden></a><button class="annx" type="button" aria-label="Dismiss announcement">×</button></div>
 <header><div class="wrap">
   <a class="logo" href="#home" aria-label="Apex Lark home"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCABxAHgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7KooooAKKKKACiiigAoorC8e+IYfC/hO/1qUqWhjxCp/jkPCD8yPwzWlKlKtNU4K7bsvmZ1asaUHUm7JK7KWk+NdO1Hx/qfhKLHnWUKusm7iR/wDloo/3cr+vpXVV8W+HfEV7pHiy28RLI0l1HcedISeZMn5wf94Ej8a+ydKvrbU9MttRs5BJb3MSyxsO6kZFe/xDkn9mSpuGsZL/AMmW/wB+54PD+cvMo1FPSSf4Pb7tizRRRXzh9EFFFFABRRRQBzXj7xMvhSDTNRuQPsEt6tvdnHKI6th/wIGfbNdHG6SxrLG6ujgMrKcgg9CK5D4z6Q+s/DbVreJS80UYuIwOpMZ3H9AR+NeZ/AX4lx2gh8J+ILgLCTtsLlzwmekTH09D26ele7Qyp4vLniKCvKDaku63T+Wvy9DxK2ZrCZgqFZ2jNJxfZ7NfPT5+p77RQaBXhHthRRRQAV85ftQ+LBd67beFrWXMNiBNc4PBlYfKD9FP/j1e7eMtdtfDHhfUNdvCPKtIS4XON7dFUe5JA/GvhvVNVudU1S61K9kMlzdStLK3qzHJr7Hg/AKpiHiprSG3q/8AJfmj5TirGOFBYeO8t/Rf5sn8yvor9l3xWL7SLrwtdS5msiZrXJ5MTH5h/wABY5/4FXzQJc963fAXiWfwr4t0/XINxFvKPNQH78Z4dfxBP44r7bO8CswwcqS+Ldeq/wA9vmfH5PingMXGr02fo/6ufclFQ2N1BfWUF7aSrLb3EayxOvRlYZB/Kpq/GWmnZn60mmroKKKSkMWiiigBGVWUqyhgRgg96+RPjF4Pm8IeLJoEjb+zromWzfttJ5T6qePpg96+vK8/+J8nh/Ub2Hwl4uRbaz1JN2m3/Ty514KljwrcgjsQSD7/AEPDeZVMDinZXi1qlvZdV5rf0ueBxDl1PG4dXdpJ6Ppr0fk/zseZfB/4ztpSw6F4tleWyXCQXxyzwjsr92X36j3HT6Is7m3vLWO6tJ454JVDRyRsGVge4I618ZfErwHrvgnUDFqEJls5GIt7yNT5cg9P9lv9k/rUHgD4j+JvA9x/xK7oTWLNmWyny0T+pHdT7j8c19JmnDuHzCP1rASV3rbo/wDJ/wBaHh5ZnlfBP6tjU9OvVf5r+tT7ZorzT4e/Gnwf4r8u1uLkaNqbcfZrtwFY/wCxJ0b6HB9q7vxJrFnoHh6/1y/cra2Nu9xKRySqjOB7npXwVfCV8PU9nVi0/wCvvPtKOJpV4c9OSaPnv9sDxoPtVj4Ks5eIwLu+AP8AEf8AVofwy34rXzz9qA71V8VeJrvxJ4l1DX7983F9O0zDPC5PCj2AwB9K6D4LeGJPHXxF03QgrG0L+fesP4YE5b6Z4Ue7Cv0bAzp5bg1B9Fd+vU+KxlKeOxLl30Xp0PRb34YXVn8DrLxqySfb3l+0Txn+G0fAQ49QcN9H9q81D+4r7/vNOsrvSZdKngRrKWAwPFj5fLI27fyr4T8eaBc+E/F2o6DdZzaTFUcjG+M8o34qQanhzOpY11KdV+8ndej6fL9SM9ymOFUJ01paz9V1+Z9HfsreLv7V8Lz+GLqXN1pR3QZPLQMeP++WyPoVr2iviL4Saprfhnxlp/iK00vUZ7ON9l0YbZ3V4W4fkDHA5HuBX23E6SxJLGwZHAZT6g9K+V4mwUcPjHOHwz1+fX/P5n0eQYqVbCqE946fLp/kOooor509wKKKKACuW+KPhGDxn4SuNKYql0v720lYfclA4z7HkH2NdTRWtCvOhUjVpuzTujKtRhXpunNXT0Z8qeH/AIl674TNx4S8aaWNZ0yImCezuwDLEB2Vjww9AfbBFS33w98EeOVa8+G/iOGzvWG5tH1BirA+iE8/+hD3FexfGHwD4X8V20U+p3cWk6mSIba+JChmP3UfOAw9BnPp6V82eOfhf418JTNLc6XNdWsZyt7ZAyR8dzj5l/ECv0DAYzCYz95Qn7Gq919mT9Ho/lZnxWLweJwn7utH2tNbP7SXruvndHNeMvCPiTwrcGHX9HurIZwsjrmN/wDdcZU/nWj4J+LPjXweFgsdTN5YAYNlegyxY9Bk5X8CKs6H8W/G+jQGxfVF1Wwxte01OMXEbD0O75sfjTNR8TfDjX8trPgu60G7brdaFcjy8+pgk+XHsCK9HEe1nHkxVJTXda/g9V8mzmoKnCXNh6ji+z/zWn32OiuNU+CPxKJXxFpUvgXXpf8Al/ssfZnb1YAbf++lH+9XsX7Nfwptfh7aarqQ1my1yXU5FW2vbX7htlGVHUjJYknBI4XmvlPVPD2izAyeH/FtheoekN9G1lOPb58xn8Hpng/xx41+HGpCbRdQltoy2ZLWQ+ZbTj3XO0/VSD714GNy32lNww9Rpfyu/wCuqPdwuN5JqVaKb7r/AIGh+iFfPX7RvxJ+F/gjxQl/daLbeJvGkNuIorTdmK3XJKtN1APPAwWx6Dmrfh/4s3/xd+HuqaL4L1O38MePVtyyQzjesgH3jCx6Z6ZIJQnOD1r4T1621Sz1y+tNbS4j1SK4dLxbgkyiUH5txPJOe/evl6VGrQqNSbi1/X3Ht1KkKsE0ro9x0/8AaF+L3i7xJDp9h4s8OeFY5W2xLNBHDbJ6AyOrkfiQK9A+HP7UF7ovimXw38TNR0jV7JCU/t3R43KI4/vKFAkX/aQfmOnyAfevqj4P/CjwD4I0bQPEXxchW81jX5UGn6TKu6K1iYjEky9+oJ3cLnGCc4t0VN8sY3b6LchVXFXk7LzPq/wZ4x8L+M9NOo+FtcstWtlOHa3ky0Z9GX7yn2IFbtZ+kaJoujqU0jSNP09SApFrbJFkDoPlArQrznbodwUUUUgCiiigCrqun2Oq6dPpupWkN3Z3CFJoZVDK6nsQa8G8Z+Cfix8PnfUPhb4iv9V0YEsdHu2FxJbj+7GJM719gQ31619B0hIAJJwB1NdOGxU6D0Sae6eqZjWoRqrs+63PifUPjGuoTva+Ofhj4c1G8jO2ZxC9pcA98nkg1k3evfCS/wAs/gvxHpTHnFlq6SqPwkSuy8Z/tGfDXW/FmqaT4r+HMes6TbXTw2mpQMjTSIpxuwdpAJBIw/TFYz6/+ytqI8zPizSCefLWORse38f86+mw+Z4eK96Eo+jdvuv+h4dbA1ZPSUZeqV/y/U4XUx8PXBNld+KoSeizW1vJj8Q61yupJYIcWVxcyjP/AC1gWP8AkzV6neaz+y/ZgvHP451Ru0aIEB/FgtS/D/VvhX428dab4P8ACfwhvbtryXE15qWtSqYYRzJIVjJHA9+Tgd66JZ1QS05n62M45bV62X3nj2javqPh/XLPWtIuXtr6ymWaGRT0YHofUHoR3BNekftiW+n6rqnhD4i6bAkC+KtHWe5RR/y2jCgn64dV/wCA1r/tUfCLTPh7qGlX/hlrhtN1V3hW1kcyPFMuCAp6kMDwDkgjrzXJ/tQ3a6fL4M8ACRWl8LaFFFe4OQl1KA8i/gAv5152YVqeIVOrDrf7v+HO3DU50uaEjK/Zg8Ex+OPi/plnexB9L07Oo6huHy+XGQQp9mcqD7ZrrPjD4wk8Z+P9S1jzC1oJDBZL2WBDhcfXlvq1ev8A7OHwp1jQv2fdfv4gbXxN4psXeHcvzRQbD5UfsWBY+28elfNDlo3aN1ZHUlWUjBBHUGu7h1QlUqVb6rRfr95w5zzKEKfR6n3X+zv4z/4TP4b2ktxLv1LT8Wd5k8llHyuf95cH65r0aviX9l3xsPCvxJgsbqbZp2s4tJ9xwqyZ/dP/AN9Hb9GNfbVeDnOD+q4pqPwvVf5fI9fLMT7egr7rRiUUtFeSegFFFFABXjv7XXj/AP4Qb4SXcVnN5era1mws8H5kDD95IP8AdTPPqy17F3r87f2uvH48c/Fy7is5/M0nRAbC0wflZlP72QfV+M+irW1CHNIzqy5YnjoGBgUGiruh6Tqeu6vbaRo1hcX9/cvsht4E3O5+np6noO9egcSK1rbz3VzFa20Mk9xM4jiijUszsTgKAOSSe1foJ+yl8HF+Gfhd9U1mNG8T6qim6PX7LF1WBT655Y9z7AVj/s4fATTPhnaDxh4zmtJ/EIj3Au48jTVI5wx4L46v0HQdyeq8WfFLW9V8zSfhF4YufE9++UOrSoYtLtj6+c2BKR6Jke/auOrU5/djsdVOHLqzkP2o/Fek+Gdc0zxHrqw3MujxufD2kOfmu71sZupR2hi2jH95s47Z8q/Zm+C2r/EXxQfiT8QEmk0h7k3aJcD59TmLZ3EH/lkD1/vdBxmvXPAv7OiXXiVvGvxd1o+L/EMrB2tzkWkZHQEHBcDsuFUf3TX0BGiRxrHGioiAKqqMAAdABSlWtFRiNU7y5mKuAAqgAAcAV8S/tXeDP+EV+JMmpWkWzTtbBuosD5Vlz+9X8yG/4FX23Xm37R/gk+NvhhfW1tEH1LT/APTbLA5LoDuQf7y5H1xXVlOM+q4lN7PRnPmGG9vRaW61R8HrIysGVirA5BBwQfWvv34D+NF8dfDbT9VlkDX8A+y34zz5yAAt/wACGG/4FX57+ZXtn7IHjkeHPiJ/wj95Nt0/XgIRk8JcLnyz+OSv4ivp87w31jD8y3jr/meLllX2Naz2Z9sUUUV8KfUBRRRQB5h+054/Hw9+E2o6jbTBNVvh9i04A8iVwcuP91dzfUD1r82ieckkknqepNfpP8ZfgzoPxV1LTLjxHrOswW2nRusVpZyRohZiCzkspO4gAfQVJ4B+Bvwx8FTx3Wk+GYJ71OVu75jcSg+o35Cn3UCumlVjTj5mFSnKb8j43+D/AOzr478fPDfXds3h7Q3wTe3sZDyL/wBMouGb6nC+5r7W+Efwn8HfDLTTb+HrDfeyKBc6hcYe4m9i2PlX/ZXA/nXd0VnUrSmXCmolTUNN0/UNn2+xt7sIcqs0YcA+oB4z71aUBVCqAFAwABwKWisjQKKKKACgUUUAfAX7T3gv/hCPinex20WzTNUzfWeB8qhj86D/AHWzx6Fa8wgupbeeO4gkaKaJw8bqcFWByCPcGv0R+Mfwu0D4n6VZWWtT3dq9lMZYbi1KiQAjDL8wI2ng/VRXmP8AwyT4I/6GPxF/31D/APG6+pwuc0lRjGq9UeNWy+bqNw2PV/gt40h8ffDjS/ESsv2l4/KvUX+CdOHH4n5h7MKKofBr4V6b8L7fULXSNa1S+tb51kaG8KFY3UEbl2qMEjAP0FFfOV/Z+0fs/h6HrU+bkXNueg0UUViWJ3paKKACiiigAooooAKKKKADuaKKKAEpaKKACiiigD//2Q==" alt="">Apex Lark</a>
   <nav aria-label="Main"><a class="rbk" href="#home">← Back to website</a><a class="ghost sm" href="https://vishnu-dev-png.github.io/apex-lark/" target="_blank" rel="noopener">Student login</a><a class="btn sm" href="#apply">Apply now</a><button id="tgl" class="tgl" type="button" aria-label="Switch to dark mode">🌙</button>
@@ -680,6 +701,11 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
     <a class="track t3 reveal" href="#process"><span class="ic">🧭</span><h3>Process</h3><p>How selection works and what you get.</p><span class="tag">View steps →</span></a>
     <a class="track t4 reveal" href="#team"><span class="ic">👥</span><h3>Our team</h3><p>Meet the people who guide you.</p><span class="tag">Meet them →</span></a>
   </div>
+</div></section>
+
+<section id="reviews" data-page="home" class="band" hidden><div class="wrap">
+  <div class="tmhead"><span class="eyebrow">Testimonials</span><h2>What our interns say</h2><p class="sub">Real words from interns who learned by building real projects.</p></div>
+  <div id="tstgrid" class="tstgrid"></div>
 </div></section>
 
 <section id="about" data-page="about" class="band"><div class="wrap"><div class="about">
@@ -928,7 +954,7 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
       </div>
 
       <div id="v-content" class="dv" hidden>
-        <div class="subtabs" role="tablist"><button type="button" class="stb on" data-s="domains">🧩 Domains</button><button type="button" class="stb" data-s="jobs">💼 Jobs</button><button type="button" class="stb" data-s="team">👥 Team</button></div>
+        <div class="subtabs" role="tablist"><button type="button" class="stb on" data-s="domains">🧩 Domains</button><button type="button" class="stb" data-s="jobs">💼 Jobs</button><button type="button" class="stb" data-s="team">👥 Team</button><button type="button" class="stb" data-s="announcements">📢 Announcements</button><button type="button" class="stb" data-s="testimonials">💬 Testimonials</button></div>
       <div id="c-domains" class="cp">
         <div class="tbar"><h3>Internship domains <span id="dcnt">0</span></h3></div>
         <form id="df" class="panel sform" novalidate>
@@ -987,6 +1013,50 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
           <div id="tmmsg" class="cmsg" role="status"></div>
         </form>
         <div id="tmlist" class="mlist" style="margin-top:16px"></div>
+      </div>
+
+      <div id="c-announcements" class="cp" hidden>
+        <div class="tbar"><h3>Announcements <span id="ancnt">0</span></h3></div>
+        <form id="anf" class="panel sform" novalidate>
+          <h3 id="anft">Add an announcement</h3>
+          <input type="hidden" name="anid">
+          <label>Message *<input name="anmsg" maxlength="140" placeholder="New batch starts 5 January. Apply now!" required></label>
+          <div class="two">
+            <label>Button<select name="anbtn"><option value="">No button</option><option value="page:apply" selected>Apply page</option><option value="page:internships">Internships page</option><option value="page:jobs">Jobs page</option><option value="page:track">Track status page</option><option value="page:contact">Contact page</option><option value="page:about">About page</option><option value="custom">Custom link</option></select></label>
+            <label>Button text<input name="antxt" maxlength="30" value="Apply now"></label>
+          </div>
+          <label id="anurlw" hidden>Custom link<input name="anurl" type="url" maxlength="300" placeholder="https://..."></label>
+          <div class="two">
+            <label>Show from (optional)<input name="anstart" type="date"></label>
+            <label>Show until (optional)<input name="anend" type="date"></label>
+          </div>
+          <label class="tgs"><input type="checkbox" name="anactive" checked><span>Visible on the website</span></label>
+          <div class="fbtns"><button class="btn" type="submit" id="ansave">Add announcement</button><button type="button" class="ghost" id="ancancel" hidden>Cancel</button></div>
+          <div id="anmsgs" class="cmsg" role="status"></div>
+        </form>
+        <p class="sub" style="margin:14px 0 0">Only the newest active announcement is shown at the top of the website. Visitors can close it.</p>
+        <div id="anlist" class="mlist" style="margin-top:12px"></div>
+      </div>
+
+      <div id="c-testimonials" class="cp" hidden>
+        <div class="tbar"><h3>Testimonials <span id="tscnt">0</span></h3></div>
+        <form id="tsf" class="panel sform" novalidate>
+          <h3 id="tsft">Add a testimonial</h3>
+          <input type="hidden" name="tsid">
+          <label>Intern name *<input name="tsname" maxlength="80" placeholder="e.g. Asha Patil" required></label>
+          <div class="two">
+            <label>Role and batch<input name="tsrole" maxlength="100" placeholder="AI/ML Intern, Jan 2026"></label>
+            <label>Rating<select name="tsrating"><option value="5" selected>5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="">No rating</option></select></label>
+          </div>
+          <label>What they said *<textarea name="tsquote" rows="3" maxlength="400" placeholder="Their feedback in their own words" required></textarea></label>
+          <label>Photo (optional, JPG, PNG or WebP, max 2 MB)<input name="tsphoto" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <div id="tsprev" class="tmprev" hidden></div>
+          <label class="tgs"><input type="checkbox" name="tsactive" checked><span>Visible on the website</span></label>
+          <div class="fbtns"><button class="btn" type="submit" id="tssave">Add testimonial</button><button type="button" class="ghost" id="tscancel" hidden>Cancel</button></div>
+          <div id="tsmsg" class="cmsg" role="status"></div>
+        </form>
+        <p class="sub" style="margin:14px 0 0">Only add feedback that the intern has agreed to share publicly.</p>
+        <div id="tslist" class="mlist" style="margin-top:12px"></div>
       </div>
       </div>
 
@@ -1084,12 +1154,14 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
     if(a==='message')return sb.from('messages').insert({name:d.name,email:d.email,phone:d.phone,subject:d.subject,message:d.message}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true}});
     if(a==='login')return sb.auth.signInWithPassword({email:b.user,password:b.pass}).then(function(r){if(r.error){net(r.error);throw ER(/rate|too many|limit/i.test(r.error.message||'')?'locked':'bad')}TOKEN='sb';return {ok:true,token:'sb'}});
     if(a==='team')return sb.from('team_members').select('*').eq('active',true).order('sort',{ascending:true}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,team:(r.data||[]).map(function(m){m.photo=phUrl(m.photo_path);return m})}});
+    if(a==='announcements')return sb.from('announcements').select('*').eq('active',true).order('created_at',{ascending:false}).then(function(r){if(r.error){net(r.error);throw ER('server')}var d=new Date(),td=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);return {ok:true,announcements:(r.data||[]).filter(function(x){return (!x.starts_on||x.starts_on<=td)&&(!x.ends_on||x.ends_on>=td)})}});
+    if(a==='testimonials')return sb.from('testimonials').select('*').eq('active',true).order('sort',{ascending:true}).order('created_at',{ascending:false}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,testimonials:(r.data||[]).map(function(m){m.photo=phUrl(m.photo_path);return m})}});
     if(a==='domains')return sb.from('domains').select('*').eq('active',true).order('sort',{ascending:true}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,domains:r.data||[]}});
     if(a==='jobs')return sb.from('jobs').select('*').eq('active',true).order('created_at',{ascending:false}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,jobs:r.data||[]}});
     if(a==='track')return sb.rpc('track_application',{p_code:b.code||null,p_email:b.email||null,p_phone:b.phone||null}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,rows:r.data||[]}});
     return sb.auth.getSession().then(function(s){
       if(!(s&&s.data&&s.data.session))throw ER('auth');
-      if(a==='list')return Promise.all([sb.from('applications').select('*').order('created_at',{ascending:false}),sb.from('messages').select('*').order('created_at',{ascending:false}),sb.from('domains').select('*').order('sort',{ascending:true}),sb.from('jobs').select('*').order('created_at',{ascending:false}),sb.from('team_members').select('*').order('sort',{ascending:true})]).then(function(rs){if(rs[0].error||rs[1].error){net(rs[0].error||rs[1].error);throw ER('server')}return {ok:true,applications:rs[0].data.map(mapApp),messages:rs[1].data.map(mapMsg),domains:rs[2].error?[]:rs[2].data,jobs:rs[3].error?[]:rs[3].data,team:rs[4].error?[]:rs[4].data}});
+      if(a==='list')return Promise.all([sb.from('applications').select('*').order('created_at',{ascending:false}),sb.from('messages').select('*').order('created_at',{ascending:false}),sb.from('domains').select('*').order('sort',{ascending:true}),sb.from('jobs').select('*').order('created_at',{ascending:false}),sb.from('team_members').select('*').order('sort',{ascending:true}),sb.from('announcements').select('*').order('created_at',{ascending:false}),sb.from('testimonials').select('*').order('created_at',{ascending:false})]).then(function(rs){if(rs[0].error||rs[1].error){net(rs[0].error||rs[1].error);throw ER('server')}return {ok:true,applications:rs[0].data.map(mapApp),messages:rs[1].data.map(mapMsg),domains:rs[2].error?[]:rs[2].data,jobs:rs[3].error?[]:rs[3].data,team:rs[4].error?[]:rs[4].data,announcements:rs[5].error?[]:rs[5].data,testimonials:rs[6].error?[]:rs[6].data}});
       if(a==='verify')return sb.from('applications').update({verified:!!b.verified}).eq('id',b.id).then(chk);
       if(a==='status')return sb.from('applications').update({status:b.status}).eq('id',b.id).then(chk);
       if(a==='saveSettings')return sb.from('settings').upsert({key:'community',value:d}).then(chk);
@@ -1106,6 +1178,13 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
       if(a==='team_delete')return sb.from('team_members').select('photo_path').eq('id',b.id).maybeSingle().then(function(r){var rp=r.data&&r.data.photo_path;return sb.from('team_members').delete().eq('id',b.id).then(function(x){chk(x);if(rp)sb.storage.from('team').remove([rp]);return {ok:true}})});
       if(a==='domain_save'||a==='job_save'){var tb2=a==='domain_save'?'domains':'jobs',q2=b.id?sb.from(tb2).update(b.row).eq('id',b.id):sb.from(tb2).insert(b.row);return q2.then(function(r){if(r.error){net(r.error);throw ER(/duplicate|unique/i.test((r.error.code||'')+' '+(r.error.message||''))?'dup':'server')}return {ok:true}})}
       if(a==='domain_delete'||a==='job_delete')return sb.from(a==='domain_delete'?'domains':'jobs').delete().eq('id',b.id).then(chk);
+      if(a==='ann_save'||a==='ann_delete'){var aq=a==='ann_delete'?sb.from('announcements').delete().eq('id',b.id):(b.id?sb.from('announcements').update(b.row).eq('id',b.id):sb.from('announcements').insert(b.row));return aq.then(chk)}
+      if(a==='tes_save'){
+        var srow=Object.assign({},b.row),sf=b.file,sup=Promise.resolve();
+        if(sf){var se=sf.type==='image/png'?'png':sf.type==='image/webp'?'webp':'jpg',sp='t-'+uid()+'.'+se;sup=sb.storage.from('team').upload(sp,sf,{contentType:sf.type}).then(function(r){if(r.error)throw ER('upload');srow.photo_path=sp;if(b.oldPhoto)sb.storage.from('team').remove([b.oldPhoto])})}
+        return sup.then(function(){return b.id?sb.from('testimonials').update(srow).eq('id',b.id):sb.from('testimonials').insert(srow)}).then(chk);
+      }
+      if(a==='tes_delete')return sb.from('testimonials').select('photo_path').eq('id',b.id).maybeSingle().then(function(r){var rp=r.data&&r.data.photo_path;return sb.from('testimonials').delete().eq('id',b.id).then(function(x){chk(x);if(rp)sb.storage.from('team').remove([rp]);return {ok:true}})});
       throw ER('unknown');
     });
   }
@@ -1154,6 +1233,30 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
     }).join('')||'<p class="sub">Our team details are coming soon.</p>';
   }
   function loadTeam(){if(!BACKEND)return Promise.resolve();return api({action:'team'}).then(function(j){TEAM=j.team||[];renderTeam()}).catch(function(){})}
+  var ANN=null,TST=[];
+  function pgHref(k){return window.AL_SITE?(k==='home'?'/':'/'+k+'/'):'#'+k}
+  function annHref(a){var u=a.link_url||'';if(u.indexOf('page:')===0)return pgHref(u.slice(5));return /^https?:\/\//i.test(u)?u:''}
+  function renderAnn(){
+    var bar=document.getElementById('annbar');if(!bar)return;
+    var key='';try{key=localStorage.getItem('al_ann_closed')||''}catch(e){}
+    if(!ANN||key===ANN.id+'|'+(ANN.updated_at||ANN.created_at)){bar.hidden=true;return}
+    bar.querySelector('.annt').textContent=ANN.message;
+    var a=bar.querySelector('.anna'),h=annHref(ANN);
+    if(h){a.href=h;a.textContent=ANN.link_text||'Learn more';a.hidden=false;if(/^https?:/i.test(h)){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel')}}else{a.hidden=true}
+    bar.hidden=false;
+  }
+  function loadAnn(){if(!BACKEND)return Promise.resolve();return api({action:'announcements'}).then(function(j){ANN=(j.announcements||[])[0]||null;renderAnn()}).catch(function(){})}
+  (function(){var b=document.getElementById('annbar');if(b)b.querySelector('.annx').addEventListener('click',function(){try{localStorage.setItem('al_ann_closed',ANN.id+'|'+(ANN.updated_at||ANN.created_at))}catch(e){}b.hidden=true})})();
+  function stars(n){n=Math.max(0,Math.min(5,+n||0));return '<span class="stars" role="img" aria-label="'+n+' out of 5 stars">'+'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></span>'}
+  function renderTst(){
+    var sec=document.getElementById('reviews'),g=document.getElementById('tstgrid');if(!sec||!g)return;
+    sec.hidden=!TST.length;
+    g.innerHTML=TST.map(function(t,i){
+      var c=TCLR[i%TCLR.length],ph=t.photo?'<img src="'+eh(t.photo)+'" alt="'+eh(t.name)+'" loading="lazy">':'<span class="tin">'+eh((t.name||'?').trim().charAt(0).toUpperCase())+'</span>';
+      return '<figure class="tst" style="--c1:'+c[0]+';--c2:'+c[1]+';animation-delay:'+(i*80)+'ms"><div class="tq" aria-hidden="true">“</div>'+(t.rating?stars(t.rating):'')+'<blockquote>'+eh(t.quote)+'</blockquote><figcaption><span class="tav">'+ph+'</span><span class="tmeta"><b>'+eh(t.name)+'</b><small>'+eh(t.role_title||'')+'</small></span></figcaption></figure>';
+    }).join('');
+  }
+  function loadTst(){if(!BACKEND)return Promise.resolve();return api({action:'testimonials'}).then(function(j){TST=j.testimonials||[];renderTst()}).catch(function(){})}
   var pages=['home','about','internships','process','team','contact','apply','track','recruiters'],secs=document.querySelectorAll('[data-page]'),navs=document.querySelectorAll('nav a[data-nav]');
   function route(){
     var h=decodeURIComponent((location.hash||'').slice(1))||'home',el=document.getElementById(h),host=el&&el.closest('[data-page]'),pg=host?host.dataset.page:(pages.indexOf(h)>-1?h:'home');
@@ -1378,7 +1481,7 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
     var all=A.map(function(x){return {k:'a',e:x.e}}).concat(M.map(function(x){return {k:'m',e:x.e}})).sort(function(a,b){return (b.e.at||0)-(a.e.at||0)}).slice(0,6);
     $('recent').innerHTML=all.map(function(x){return '<li><span class="k'+(x.k==='m'?' m':'')+'">'+(x.k==='a'?'Application':'Message')+'</span><span class="rt">'+esc(x.e.name)+(x.k==='a'?' · '+esc(x.e.role):' · '+esc(x.e.subject))+'</span><span class="rw">'+rel(x.e.at)+'</span></li>'}).join('')||'<li class="empty" style="display:block">No activity yet.</li>';
   }
-  function renderAll(){$('ca').textContent=D.applications.length;$('cm').textContent=D.messages.length;renderApps();renderMsgs();renderOver();renderDomManage();renderJobManage();renderTeamManage()}
+  function renderAll(){$('ca').textContent=D.applications.length;$('cm').textContent=D.messages.length;renderApps();renderMsgs();renderOver();renderDomManage();renderJobManage();renderTeamManage();renderAnnManage();renderTstManage()}
   function stop(){unsubs.forEach(function(u){try{u()}catch(x){}});unsubs=[]}
   function refresh(first){
     var st=$('astat');
@@ -1387,7 +1490,7 @@ body[data-pg="recruiters"] header .ghost.sm,body[data-pg="recruiters"] header .b
       LOADED=true;st.textContent='';
       D.applications=(j.applications||[]).map(function(e){return {e:e,doc:e.id,i:0}});
       D.messages=(j.messages||[]).map(function(e){return {e:e,doc:e.id,i:0}});
-      D.domains=j.domains||[];D.jobs=j.jobs||[];D.team=j.team||[];roleList();renderDomains();
+      D.domains=j.domains||[];D.jobs=j.jobs||[];D.team=j.team||[];D.announcements=j.announcements||[];D.testimonials=j.testimonials||[];roleList();renderDomains();
       $('upd').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
       renderAll();
     },function(err){
@@ -1548,7 +1651,7 @@ var fails=0,lockUntil=0;
   function resetTF(){var f=$('tmf');f.reset();f.elements.tmid.value='';f.dataset.old='';$('tmprev').hidden=true;$('tmprev').innerHTML='';$('tmft').textContent='Add a team member';$('tmsave').textContent='Add member';$('tmcancel').hidden=true}
   function nextTSort(){var m=0;(D.team||[]).forEach(function(x){if((x.sort||0)>m)m=x.sort});return m+10}
   $('tmf').elements.tmphoto.addEventListener('change',function(){var f=this.files&&this.files[0],pv=$('tmprev');if(!f){pv.hidden=true;return}pv.innerHTML='<img src="'+URL.createObjectURL(f)+'" alt="Preview">';pv.hidden=false});
-  document.querySelectorAll('.stb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.stb').forEach(function(x){x.classList.toggle('on',x===b)});['domains','jobs','team'].forEach(function(k){$('c-'+k).hidden=k!==b.dataset.s})})});
+  document.querySelectorAll('.stb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.stb').forEach(function(x){x.classList.toggle('on',x===b)});['domains','jobs','team','announcements','testimonials'].forEach(function(k){$('c-'+k).hidden=k!==b.dataset.s})})});
   $('tmf').addEventListener('submit',function(e){
     e.preventDefault();var f=this,x=f.elements,m=$('tmmsg'),name=x.tmname.value.trim(),role=x.tmrole.value.trim(),file=x.tmphoto.files&&x.tmphoto.files[0];
     if(name.length<2||!role){m.textContent='Please enter the name and role.';return}
@@ -1573,6 +1676,51 @@ var fails=0,lockUntil=0;
     var c=e.target.closest('.tact');if(!c)return;
     api({action:'team_save',id:c.dataset.id,row:{active:c.checked}}).then(function(){toast(c.checked?'Now visible on the website':'Hidden from the website');return refresh().then(loadTeam)},function(){c.checked=!c.checked;toast('Could not update. Please try again.',true)});
   });
+  function renderAnnManage(){
+    var box=$('anlist');if(!box)return;var L=D.announcements||[];$('ancnt').textContent=L.length;
+    box.innerHTML=L.map(function(x){return '<article class="mrow"><span class="mic">📢</span><div class="mt"><b>'+eh(x.message)+'</b><small>'+(x.link_url?eh(x.link_text||'Learn more')+' · ':'')+(x.starts_on?'From '+eh(x.starts_on)+' ':'')+(x.ends_on?'Until '+eh(x.ends_on):(x.starts_on?'':'No end date'))+'</small></div><label class="sw" title="Show on website"><input type="checkbox" class="anact" data-id="'+eh(x.id)+'"'+(x.active?' checked':'')+'><span>'+(x.active?'Visible':'Hidden')+'</span></label><div class="ar-act"><button class="xed anedit" data-id="'+eh(x.id)+'" type="button">Edit</button><button class="xdel andel" data-id="'+eh(x.id)+'" type="button">Delete</button></div></article>'}).join('')||empty('📢','No announcements yet','Add one with the form above. It shows as a bar at the top of the website.');
+  }
+  function renderTstManage(){
+    var box=$('tslist');if(!box)return;var L=D.testimonials||[];$('tscnt').textContent=L.length;
+    box.innerHTML=L.map(function(x){var th=x.photo_path?'<img src="'+eh(phUrl(x.photo_path))+'" alt="">':eh((x.name||'?').charAt(0).toUpperCase());
+      return '<article class="mrow"><span class="mic thumb">'+th+'</span><div class="mt"><b>'+eh(x.name)+(x.rating?' · '+'★'.repeat(x.rating):'')+'</b><small>'+eh((x.quote||'').slice(0,110))+((x.quote||'').length>110?'…':'')+'</small></div><label class="sw" title="Show on website"><input type="checkbox" class="tsact" data-id="'+eh(x.id)+'"'+(x.active?' checked':'')+'><span>'+(x.active?'Visible':'Hidden')+'</span></label><div class="ar-act"><button class="xed tsedit" data-id="'+eh(x.id)+'" type="button">Edit</button><button class="xdel tsdel" data-id="'+eh(x.id)+'" type="button">Delete</button></div></article>'}).join('')||empty('💬','No testimonials yet','Add intern feedback with the form above.');
+  }
+  function resetAN(){var f=$('anf');f.reset();f.elements.anid.value='';$('anurlw').hidden=true;$('anft').textContent='Add an announcement';$('ansave').textContent='Add announcement';$('ancancel').hidden=true}
+  function resetTS(){var f=$('tsf');f.reset();f.elements.tsid.value='';f.dataset.old='';$('tsprev').hidden=true;$('tsprev').innerHTML='';$('tsft').textContent='Add a testimonial';$('tssave').textContent='Add testimonial';$('tscancel').hidden=true}
+  $('anf').elements.anbtn.addEventListener('change',function(){$('anurlw').hidden=this.value!=='custom'});
+  $('tsf').elements.tsphoto.addEventListener('change',function(){var f=this.files&&this.files[0],pv=$('tsprev');if(!f){pv.hidden=true;return}pv.innerHTML='<img src="'+URL.createObjectURL(f)+'" alt="Preview">';pv.hidden=false});
+  $('anf').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,x=f.elements,m=$('anmsgs'),msg=x.anmsg.value.trim();
+    if(msg.length<3){m.textContent='Please write the announcement message.';return}
+    var kind=x.anbtn.value,link=null;
+    if(kind==='custom'){link=x.anurl.value.trim();if(!/^https?:\/\//i.test(link)){m.textContent='The custom link must start with http:// or https://';return}}else if(kind){link=kind}
+    var s=x.anstart.value||null,en=x.anend.value||null;if(s&&en&&en<s){m.textContent='The end date must be after the start date.';return}
+    var id=x.anid.value,row={message:msg,link_text:link?(x.antxt.value.trim()||'Learn more'):null,link_url:link,starts_on:s,ends_on:en,active:x.anactive.checked,updated_at:new Date().toISOString()};
+    m.textContent='Saving…';
+    api({action:'ann_save',id:id||null,row:row}).then(function(){m.textContent='';toast(id?'Announcement updated':'Announcement saved. It is live at the top of the website.');resetAN();return refresh().then(loadAnn)},function(){m.textContent='Could not save. Please try again.'});
+  });
+  $('tsf').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,x=f.elements,m=$('tsmsg'),name=x.tsname.value.trim(),q=x.tsquote.value.trim(),file=x.tsphoto.files&&x.tsphoto.files[0];
+    if(name.length<2||q.length<10){m.textContent='Please enter the name and what they said (at least 10 characters).';return}
+    if(file){if(['image/jpeg','image/png','image/webp'].indexOf(file.type)<0){m.textContent='The photo must be a JPG, PNG or WebP image.';return}if(file.size>2*1024*1024){m.textContent='The photo must be 2 MB or smaller.';return}}
+    var id=x.tsid.value,row={name:name,role_title:x.tsrole.value.trim()||null,quote:q,rating:x.tsrating.value?+x.tsrating.value:null,active:x.tsactive.checked};
+    m.textContent='Saving…';
+    api({action:'tes_save',id:id||null,row:row,file:file||null,oldPhoto:f.dataset.old||null}).then(function(){m.textContent='';toast(id?'Testimonial updated':'Testimonial saved. It is live on the home page.');resetTS();return refresh().then(loadTst)},function(err){m.textContent=err&&err.error==='upload'?'The photo could not be uploaded. Please try again.':'Could not save. Please try again.'});
+  });
+  dash.addEventListener('click',function(e){
+    var T=e.target,b;
+    if(b=T.closest('.anedit')){var d=(D.announcements||[]).filter(function(y){return y.id===b.dataset.id})[0];if(!d)return;var f=$('anf'),x=f.elements;x.anid.value=d.id;x.anmsg.value=d.message;var u=d.link_url||'';if(u.indexOf('page:')===0){x.anbtn.value=u}else if(u){x.anbtn.value='custom';x.anurl.value=u}else{x.anbtn.value=''}$('anurlw').hidden=x.anbtn.value!=='custom';x.antxt.value=d.link_text||'Apply now';x.anstart.value=d.starts_on||'';x.anend.value=d.ends_on||'';x.anactive.checked=!!d.active;$('anft').textContent='Edit announcement';$('ansave').textContent='Save changes';$('ancancel').hidden=false;f.scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(T.closest('#ancancel')){resetAN();return}
+    if(b=T.closest('.andel')){arm(b,function(){api({action:'ann_delete',id:b.dataset.id}).then(function(){toast('Announcement deleted');return refresh().then(loadAnn)},function(){toast('Could not delete. Please try again.',true)})});return}
+    if(b=T.closest('.tsedit')){var t=(D.testimonials||[]).filter(function(y){return y.id===b.dataset.id})[0];if(!t)return;var g=$('tsf'),y=g.elements;y.tsphoto.value='';y.tsid.value=t.id;y.tsname.value=t.name;y.tsrole.value=t.role_title||'';y.tsquote.value=t.quote;y.tsrating.value=t.rating?String(t.rating):'';y.tsactive.checked=!!t.active;g.dataset.old=t.photo_path||'';var pv=$('tsprev');if(t.photo_path){pv.innerHTML='<img src="'+eh(phUrl(t.photo_path))+'" alt="Current photo">';pv.hidden=false}else{pv.hidden=true}$('tsft').textContent='Edit testimonial';$('tssave').textContent='Save changes';$('tscancel').hidden=false;g.scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(T.closest('#tscancel')){resetTS();return}
+    if(b=T.closest('.tsdel')){arm(b,function(){api({action:'tes_delete',id:b.dataset.id}).then(function(){toast('Testimonial deleted');return refresh().then(loadTst)},function(){toast('Could not delete. Please try again.',true)})});return}
+  });
+  dash.addEventListener('change',function(e){
+    var c=e.target.closest('.anact,.tsact');if(!c)return;var an=c.classList.contains('anact');
+    api({action:an?'ann_save':'tes_save',id:c.dataset.id,row:an?{active:c.checked,updated_at:new Date().toISOString()}:{active:c.checked}}).then(function(){toast(c.checked?'Now visible on the website':'Hidden from the website');return refresh().then(an?loadAnn:loadTst)},function(){c.checked=!c.checked;toast('Could not update. Please try again.',true)});
+  });
+  loadAnn();loadTst();
   loadTeam();
   var lgi=$('lgimg'),hl=document.querySelector('.logo img');if(lgi&&hl)lgi.src=hl.src;
   show();
