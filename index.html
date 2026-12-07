@@ -655,6 +655,20 @@ body[data-pg="recruiters"] .annbar{display:none!important}
 .tav img{width:100%;height:100%;object-fit:cover;display:block}
 .tmeta b{display:block;font-size:16px}
 .tmeta small{color:var(--muted);font-size:13px}
+.emcustom{font-size:13px;font-weight:600;color:var(--muted);margin:-4px 0 0}
+.emhint{color:var(--muted)}
+.emvars{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.emv{border:1px solid var(--line);background:var(--bg);color:var(--blue);border-radius:999px;padding:5px 12px;font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.emv:hover{border-color:var(--blue)}
+.emsub{background:var(--bg);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.emsub small{display:block;color:var(--muted);font-size:12px}
+.embox{border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:560px;background:#fff;color:#0B1B33}
+.embar{background:linear-gradient(120deg,#0A6CFF,#00B8D9);color:#fff;padding:14px 18px;font-weight:700}
+.embody{padding:18px;line-height:1.6}
+.embody h4{margin:0 0 10px;font-size:18px}
+.embody p{margin:0 0 10px}
+.emid{color:#0A6CFF;letter-spacing:1px}
+.emlink{color:#0A6CFF;font-weight:700;text-decoration:underline}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -954,7 +968,7 @@ body[data-pg="recruiters"] .annbar{display:none!important}
       </div>
 
       <div id="v-content" class="dv" hidden>
-        <div class="subtabs" role="tablist"><button type="button" class="stb on" data-s="domains">🧩 Domains</button><button type="button" class="stb" data-s="jobs">💼 Jobs</button><button type="button" class="stb" data-s="team">👥 Team</button><button type="button" class="stb" data-s="announcements">📢 Announcements</button><button type="button" class="stb" data-s="testimonials">💬 Testimonials</button></div>
+        <div class="subtabs" role="tablist"><button type="button" class="stb on" data-s="domains">🧩 Domains</button><button type="button" class="stb" data-s="jobs">💼 Jobs</button><button type="button" class="stb" data-s="team">👥 Team</button><button type="button" class="stb" data-s="announcements">📢 Announcements</button><button type="button" class="stb" data-s="testimonials">💬 Testimonials</button><button type="button" class="stb" data-s="emails">✉️ Emails</button></div>
       <div id="c-domains" class="cp">
         <div class="tbar"><h3>Internship domains <span id="dcnt">0</span></h3></div>
         <form id="df" class="panel sform" novalidate>
@@ -1057,6 +1071,22 @@ body[data-pg="recruiters"] .annbar{display:none!important}
         </form>
         <p class="sub" style="margin:14px 0 0">Only add feedback that the intern has agreed to share publicly.</p>
         <div id="tslist" class="mlist" style="margin-top:12px"></div>
+      </div>
+
+      <div id="c-emails" class="cp" hidden>
+        <div class="tbar"><h3>Status emails</h3></div>
+        <p class="sub" style="margin:0 0 14px">These emails go to the candidate when their application changes status. Edit the wording below. Words in double curly brackets are filled in automatically for each candidate.</p>
+        <form id="emf" class="panel sform wide" novalidate>
+          <label>Which email?<select name="emkey"><option value="received">Application received (sent when they apply)</option><option value="resume_review">Resume reviewed</option><option value="exam">Exam stage</option><option value="interview">Interview stage</option><option value="selected">Selected</option><option value="rejected">Not selected</option></select></label>
+          <div id="emcustom" class="emcustom"></div>
+          <label>Subject<input name="emsub" maxlength="150"></label>
+          <label>Heading (shown at the top of the email)<input name="emhead" maxlength="150"></label>
+          <label>Message<textarea name="embody" rows="11" maxlength="3000"></textarea></label>
+          <div><small class="emhint">Click a word to insert it where the cursor is:</small><div id="emvars" class="emvars"></div></div>
+          <div class="fbtns"><button class="btn" type="submit" id="emsave">Save email</button><button type="button" class="ghost" id="emreset">Reset to default</button></div>
+          <div id="emmsg" class="cmsg" role="status"></div>
+        </form>
+        <div class="panel" style="margin-top:16px"><h3>Preview</h3><div id="empv"></div><p class="sub" style="margin:10px 0 0;font-size:13px">The preview uses sample data. WhatsApp and SMS texts have their own fixed wording.</p></div>
       </div>
       </div>
 
@@ -1161,7 +1191,7 @@ body[data-pg="recruiters"] .annbar{display:none!important}
     if(a==='track')return sb.rpc('track_application',{p_code:b.code||null,p_email:b.email||null,p_phone:b.phone||null}).then(function(r){if(r.error){net(r.error);throw ER('server')}return {ok:true,rows:r.data||[]}});
     return sb.auth.getSession().then(function(s){
       if(!(s&&s.data&&s.data.session))throw ER('auth');
-      if(a==='list')return Promise.all([sb.from('applications').select('*').order('created_at',{ascending:false}),sb.from('messages').select('*').order('created_at',{ascending:false}),sb.from('domains').select('*').order('sort',{ascending:true}),sb.from('jobs').select('*').order('created_at',{ascending:false}),sb.from('team_members').select('*').order('sort',{ascending:true}),sb.from('announcements').select('*').order('created_at',{ascending:false}),sb.from('testimonials').select('*').order('created_at',{ascending:false})]).then(function(rs){if(rs[0].error||rs[1].error){net(rs[0].error||rs[1].error);throw ER('server')}return {ok:true,applications:rs[0].data.map(mapApp),messages:rs[1].data.map(mapMsg),domains:rs[2].error?[]:rs[2].data,jobs:rs[3].error?[]:rs[3].data,team:rs[4].error?[]:rs[4].data,announcements:rs[5].error?[]:rs[5].data,testimonials:rs[6].error?[]:rs[6].data}});
+      if(a==='list')return Promise.all([sb.from('applications').select('*').order('created_at',{ascending:false}),sb.from('messages').select('*').order('created_at',{ascending:false}),sb.from('domains').select('*').order('sort',{ascending:true}),sb.from('jobs').select('*').order('created_at',{ascending:false}),sb.from('team_members').select('*').order('sort',{ascending:true}),sb.from('announcements').select('*').order('created_at',{ascending:false}),sb.from('testimonials').select('*').order('created_at',{ascending:false}),sb.from('email_templates').select('*')]).then(function(rs){if(rs[0].error||rs[1].error){net(rs[0].error||rs[1].error);throw ER('server')}return {ok:true,applications:rs[0].data.map(mapApp),messages:rs[1].data.map(mapMsg),domains:rs[2].error?[]:rs[2].data,jobs:rs[3].error?[]:rs[3].data,team:rs[4].error?[]:rs[4].data,announcements:rs[5].error?[]:rs[5].data,testimonials:rs[6].error?[]:rs[6].data,emails:rs[7].error?[]:rs[7].data}});
       if(a==='verify')return sb.from('applications').update({verified:!!b.verified}).eq('id',b.id).then(chk);
       if(a==='status')return sb.from('applications').update({status:b.status}).eq('id',b.id).then(chk);
       if(a==='saveSettings')return sb.from('settings').upsert({key:'community',value:d}).then(chk);
@@ -1185,6 +1215,8 @@ body[data-pg="recruiters"] .annbar{display:none!important}
         return sup.then(function(){return b.id?sb.from('testimonials').update(srow).eq('id',b.id):sb.from('testimonials').insert(srow)}).then(chk);
       }
       if(a==='tes_delete')return sb.from('testimonials').select('photo_path').eq('id',b.id).maybeSingle().then(function(r){var rp=r.data&&r.data.photo_path;return sb.from('testimonials').delete().eq('id',b.id).then(function(x){chk(x);if(rp)sb.storage.from('team').remove([rp]);return {ok:true}})});
+      if(a==='em_save')return sb.from('email_templates').upsert(b.row).then(chk);
+      if(a==='em_delete')return sb.from('email_templates').delete().eq('key',b.key).then(chk);
       throw ER('unknown');
     });
   }
@@ -1481,7 +1513,7 @@ body[data-pg="recruiters"] .annbar{display:none!important}
     var all=A.map(function(x){return {k:'a',e:x.e}}).concat(M.map(function(x){return {k:'m',e:x.e}})).sort(function(a,b){return (b.e.at||0)-(a.e.at||0)}).slice(0,6);
     $('recent').innerHTML=all.map(function(x){return '<li><span class="k'+(x.k==='m'?' m':'')+'">'+(x.k==='a'?'Application':'Message')+'</span><span class="rt">'+esc(x.e.name)+(x.k==='a'?' · '+esc(x.e.role):' · '+esc(x.e.subject))+'</span><span class="rw">'+rel(x.e.at)+'</span></li>'}).join('')||'<li class="empty" style="display:block">No activity yet.</li>';
   }
-  function renderAll(){$('ca').textContent=D.applications.length;$('cm').textContent=D.messages.length;renderApps();renderMsgs();renderOver();renderDomManage();renderJobManage();renderTeamManage();renderAnnManage();renderTstManage()}
+  function renderAll(){$('ca').textContent=D.applications.length;$('cm').textContent=D.messages.length;renderApps();renderMsgs();renderOver();renderDomManage();renderJobManage();renderTeamManage();renderAnnManage();renderTstManage();emSync()}
   function stop(){unsubs.forEach(function(u){try{u()}catch(x){}});unsubs=[]}
   function refresh(first){
     var st=$('astat');
@@ -1490,7 +1522,7 @@ body[data-pg="recruiters"] .annbar{display:none!important}
       LOADED=true;st.textContent='';
       D.applications=(j.applications||[]).map(function(e){return {e:e,doc:e.id,i:0}});
       D.messages=(j.messages||[]).map(function(e){return {e:e,doc:e.id,i:0}});
-      D.domains=j.domains||[];D.jobs=j.jobs||[];D.team=j.team||[];D.announcements=j.announcements||[];D.testimonials=j.testimonials||[];roleList();renderDomains();
+      D.domains=j.domains||[];D.jobs=j.jobs||[];D.team=j.team||[];D.announcements=j.announcements||[];D.testimonials=j.testimonials||[];D.emails=j.emails||[];roleList();renderDomains();
       $('upd').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
       renderAll();
     },function(err){
@@ -1651,7 +1683,7 @@ var fails=0,lockUntil=0;
   function resetTF(){var f=$('tmf');f.reset();f.elements.tmid.value='';f.dataset.old='';$('tmprev').hidden=true;$('tmprev').innerHTML='';$('tmft').textContent='Add a team member';$('tmsave').textContent='Add member';$('tmcancel').hidden=true}
   function nextTSort(){var m=0;(D.team||[]).forEach(function(x){if((x.sort||0)>m)m=x.sort});return m+10}
   $('tmf').elements.tmphoto.addEventListener('change',function(){var f=this.files&&this.files[0],pv=$('tmprev');if(!f){pv.hidden=true;return}pv.innerHTML='<img src="'+URL.createObjectURL(f)+'" alt="Preview">';pv.hidden=false});
-  document.querySelectorAll('.stb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.stb').forEach(function(x){x.classList.toggle('on',x===b)});['domains','jobs','team','announcements','testimonials'].forEach(function(k){$('c-'+k).hidden=k!==b.dataset.s})})});
+  document.querySelectorAll('.stb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.stb').forEach(function(x){x.classList.toggle('on',x===b)});['domains','jobs','team','announcements','testimonials','emails'].forEach(function(k){$('c-'+k).hidden=k!==b.dataset.s})})});
   $('tmf').addEventListener('submit',function(e){
     e.preventDefault();var f=this,x=f.elements,m=$('tmmsg'),name=x.tmname.value.trim(),role=x.tmrole.value.trim(),file=x.tmphoto.files&&x.tmphoto.files[0];
     if(name.length<2||!role){m.textContent='Please enter the name and role.';return}
@@ -1719,6 +1751,49 @@ var fails=0,lockUntil=0;
   dash.addEventListener('change',function(e){
     var c=e.target.closest('.anact,.tsact');if(!c)return;var an=c.classList.contains('anact');
     api({action:an?'ann_save':'tes_save',id:c.dataset.id,row:an?{active:c.checked,updated_at:new Date().toISOString()}:{active:c.checked}}).then(function(){toast(c.checked?'Now visible on the website':'Hidden from the website');return refresh().then(an?loadAnn:loadTst)},function(){c.checked=!c.checked;toast('Could not update. Please try again.',true)});
+  });
+  var EM_DEF={"received":{"subject":"We received your application – Apex Lark","heading":"Thank you, {{first_name}}!","body":"Hi {{first_name}},\n\nWe have received your application for {{role}} ({{duration}}).\n\nYour tracking ID: {{tracking_id}}\nCurrent status: {{status}}\n\nKeep this ID. You can use it any time to check your application status. Our team will review your resume and contact you about the next steps.\n\nTrack your application: {{track_link}}"},"resume_review":{"subject":"Application update: Resume reviewed","heading":"Your application: Resume reviewed","body":"Hi {{first_name}},\n\nGood news! Our team has reviewed your resume for {{role}}.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}\n\nWe will keep you updated as your application moves forward.\n\nTrack your application: {{track_link}}"},"exam":{"subject":"Application update: Exam stage","heading":"Your application: Exam stage","body":"Hi {{first_name}},\n\nYour application for {{role}} has moved to the exam stage. Our team will share the exam details with you soon. Please check your email and phone regularly.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}\n\nTrack your application: {{track_link}}"},"interview":{"subject":"Application update: Interview stage","heading":"Your application: Interview stage","body":"Hi {{first_name}},\n\nGreat progress! Your application for {{role}} is now at the interview stage. Our team will contact you to schedule it.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}\n\nTrack your application: {{track_link}}"},"selected":{"subject":"Congratulations! You are selected – Apex Lark","heading":"Congratulations, {{first_name}}!","body":"Hi {{first_name}},\n\nCongratulations! You have been selected for the {{role}} internship ({{duration}}). Our team will contact you shortly with the next details.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}\n\nTrack your application: {{track_link}}"},"rejected":{"subject":"Application update – Apex Lark","heading":"Your application: update","body":"Hi {{first_name}},\n\nThank you for your interest in the {{role}} internship. We are not able to select you this time. You are welcome to apply again in the future.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}\n\nTrack your application: {{track_link}}"}};
+  var EM_LAB={received:'Application received',resume_review:'Resume reviewed',exam:'Exam stage',interview:'Interview stage',selected:'Selected',rejected:'Not selected this time'};
+  var EM_CHIPS=[['first_name','First name'],['name','Full name'],['role','Internship role'],['duration','Duration'],['status','Current status'],['tracking_id','Tracking ID'],['track_link','Tracking link']];
+  var emLast=null;
+  function emRow(k){return (D.emails||[]).filter(function(x){return x.key===k})[0]||null}
+  function emVars(){return {name:'Asha Patil',first_name:'Asha',role:'AI/ML Intern',duration:'2 months',status:EM_LAB[$('emf').elements.emkey.value],tracking_id:'AL-7K2M9XQ4',track_link:(window.AL_SITE||location.origin)+'/track/?id=AL-7K2M9XQ4'}}
+  function emText(s,v){return String(s).replace(/\{\{\s*(\w+)\s*\}\}/g,function(m,k){return k in v?v[k]:m})}
+  function emHtml(s,v){
+    return String(s).split(/(\{\{\s*\w+\s*\}\})/).map(function(p){var m=p.match(/^\{\{\s*(\w+)\s*\}\}$/);if(!m)return eh(p);var k=m[1];if(!(k in v))return eh(p);
+      if(k==='tracking_id')return '<b class="emid">'+eh(v[k])+'</b>';if(k==='status')return '<b>'+eh(v[k])+'</b>';if(k==='track_link')return '<span class="emlink">'+eh(v[k])+'</span>';return eh(v[k])}).join('')
+      .split(/\n{2,}/).map(function(p){return p.trim()}).filter(Boolean).map(function(p){return '<p>'+p.replace(/\n/g,'<br>')+'</p>'}).join('');
+  }
+  function emPreview(){
+    var f=$('emf').elements,v=emVars(),d=EM_DEF[f.emkey.value];
+    $('empv').innerHTML='<div class="emsub"><small>Subject</small><b>'+eh(emText(f.emsub.value||d.subject,v))+'</b></div><div class="embox"><div class="embar">Apex Lark</div><div class="embody"><h4>'+eh(emText(f.emhead.value||d.heading,v))+'</h4>'+emHtml(f.embody.value||d.body,v)+'</div></div>';
+  }
+  function emLoad(){
+    var f=$('emf'),x=f.elements,k=x.emkey.value,r=emRow(k),d=EM_DEF[k];
+    x.emsub.value=(r&&r.subject)||d.subject;x.emhead.value=(r&&r.heading)||d.heading;x.embody.value=(r&&r.body)||d.body;
+    delete f.dataset.dirty;$('emcustom').textContent=r?'✓ Customised by you':'Using the default wording';$('emreset').disabled=!r;emPreview();
+  }
+  function emSync(){var c=$('c-emails');if(c&&!c.hidden&&!$('emf').dataset.dirty)emLoad()}
+  $('emvars').innerHTML=EM_CHIPS.map(function(c){return '<button type="button" class="emv" data-v="'+c[0]+'">{{'+c[0]+'}}</button>'}).join('');
+  $('emf').addEventListener('focusin',function(e){if(/^(emsub|emhead|embody)$/.test(e.target.name||''))emLast=e.target});
+  $('emvars').addEventListener('click',function(e){
+    var b=e.target.closest('.emv');if(!b)return;var t=emLast||$('emf').elements.embody,s=t.selectionStart==null?t.value.length:t.selectionStart,en=t.selectionEnd==null?s:t.selectionEnd,ins='{{'+b.dataset.v+'}}';
+    t.value=t.value.slice(0,s)+ins+t.value.slice(en);t.focus();t.selectionStart=t.selectionEnd=s+ins.length;$('emf').dataset.dirty='1';emPreview();
+  });
+  $('emf').elements.emkey.addEventListener('change',emLoad);
+  $('emf').addEventListener('input',function(e){if(e.target.name&&e.target.name!=='emkey'){this.dataset.dirty='1';emPreview()}});
+  document.querySelector('.stb[data-s=emails]').addEventListener('click',function(){setTimeout(emLoad,0)});
+  $('emf').addEventListener('submit',function(e){
+    e.preventDefault();var f=this,x=f.elements,m=$('emmsg'),k=x.emkey.value,sub=x.emsub.value.trim(),head=x.emhead.value.trim(),body=x.embody.value.trim();
+    if(sub.length<3||body.length<10){m.textContent='Please write a subject and a message.';return}
+    var ok=EM_CHIPS.map(function(c){return c[0]}),used=(sub+' '+head+' '+body).match(/\{\{\s*\w+\s*\}\}/g)||[];
+    for(var i=0;i<used.length;i++){var nm=used[i].replace(/[{}\s]/g,'');if(ok.indexOf(nm)<0){m.textContent='Unknown placeholder {{'+nm+'}}. Use the buttons below the message.';return}}
+    m.textContent='Saving…';
+    api({action:'em_save',row:{key:k,subject:sub,heading:head||null,body:body,updated_at:new Date().toISOString()}}).then(function(){m.textContent='';toast('Email saved. It is used for the next candidates.');delete f.dataset.dirty;return refresh().then(emLoad)},function(){m.textContent='Could not save. Please try again.'});
+  });
+  $('emreset').addEventListener('click',function(){
+    var k=$('emf').elements.emkey.value;if(!emRow(k))return;
+    api({action:'em_delete',key:k}).then(function(){toast('Back to the default wording');delete $('emf').dataset.dirty;return refresh().then(emLoad)},function(){toast('Could not reset. Please try again.',true)});
   });
   loadAnn();loadTst();
   loadTeam();
