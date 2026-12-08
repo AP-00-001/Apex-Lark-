@@ -40,6 +40,110 @@ const LABEL: Record<string, string> = {
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
 
+// ---- Editable email templates -------------------------------------------------------------
+// The recruiter edits these in the dashboard (Content > Emails). They are saved in the
+// `email_templates` table. If a template is missing or the table cannot be read, these defaults are used.
+// Placeholders: {{first_name}} {{name}} {{role}} {{duration}} {{status}} {{tracking_id}} {{track_link}}
+const SB_URL = Deno.env.get("SUPABASE_URL") ?? "";
+const SB_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+
+export type Tpl = { subject: string; heading: string; body: string };
+const UPDATES = "We will keep you updated as your application moves forward.";
+const TRACK_LINE = "\n\nTrack your application: {{track_link}}";
+export const DEFAULT_TEMPLATES: Record<string, Tpl> = {
+  received: {
+    subject: "We received your application – Apex Lark",
+    heading: "Thank you, {{first_name}}!",
+    body: "Hi {{first_name}},\n\nWe have received your application for {{role}} ({{duration}}).\n\nYour tracking ID: {{tracking_id}}\nCurrent status: {{status}}\n\nKeep this ID. You can use it any time to check your application status. Our team will review your resume and contact you about the next steps." + TRACK_LINE,
+  },
+  resume_review: {
+    subject: "Application update: Resume reviewed",
+    heading: "Your application: Resume reviewed",
+    body: "Hi {{first_name}},\n\nGood news! Our team has reviewed your resume for {{role}}.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}\n\n" + UPDATES + TRACK_LINE,
+  },
+  exam: {
+    subject: "Application update: Exam stage",
+    heading: "Your application: Exam stage",
+    body: "Hi {{first_name}},\n\nYour application for {{role}} has moved to the exam stage. Our team will share the exam details with you soon. Please check your email and phone regularly.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}" + TRACK_LINE,
+  },
+  interview: {
+    subject: "Application update: Interview stage",
+    heading: "Your application: Interview stage",
+    body: "Hi {{first_name}},\n\nGreat progress! Your application for {{role}} is now at the interview stage. Our team will contact you to schedule it.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}" + TRACK_LINE,
+  },
+  selected: {
+    subject: "Congratulations! You are selected – Apex Lark",
+    heading: "Congratulations, {{first_name}}!",
+    body: "Hi {{first_name}},\n\nCongratulations! You have been selected for the {{role}} internship ({{duration}}). Our team will contact you shortly with the next details.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}" + TRACK_LINE,
+  },
+  rejected: {
+    subject: "Application update – Apex Lark",
+    heading: "Your application: update",
+    body: "Hi {{first_name}},\n\nThank you for your interest in the {{role}} internship. We are not able to select you this time. You are welcome to apply again in the future.\n\nCurrent status: {{status}}\nTracking ID: {{tracking_id}}" + TRACK_LINE,
+  },
+};
+
+const PLACEHOLDER = /(\{\{\s*\w+\s*\}\})/;
+
+// Plain text (subject, heading, text messages)
+export function renderText(str: string, vars: Record<string, string>): string {
+  return str.replace(/\{\{\s*(\w+)\s*\}\}/g, (m, k) => (k in vars ? vars[k] : m));
+}
+
+// HTML (email body). Everything the recruiter or candidate typed is escaped.
+export function renderHtml(str: string, vars: Record<string, string>): string {
+  const out = str.split(PLACEHOLDER).map((part) => {
+    const m = part.match(/^\{\{\s*(\w+)\s*\}\}$/);
+    if (!m) return esc(part);
+    const k = m[1];
+    if (!(k in vars)) return esc(part);
+    const v = vars[k];
+    if (k === "tracking_id") return `<b style="color:#0A6CFF;letter-spacing:1px">${esc(v)}</b>`;
+    if (k === "status") return `<b>${esc(v)}</b>`;
+    if (k === "track_link") return v ? `<a href="${esc(v)}" style="color:#0A6CFF;font-weight:bold">${esc(v)}</a>` : "";
+    return esc(v);
+  }).join("");
+  return out.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("\n");
+}
+
+async function loadTemplate(key: string): Promise<Partial<Tpl> | null> {
+  try {
+    if (!SB_URL || !SB_SERVICE_KEY) return null;
+    const res = await fetch(`${SB_URL}/rest/v1/email_templates?key=eq.${encodeURIComponent(key)}&select=subject,heading,body&limit=1`, {
+      headers: { apikey: SB_SERVICE_KEY, Authorization: `Bearer ${SB_SERVICE_KEY}` },
+    });
+    if (!res.ok) return null;
+    const rows = await res.json();
+    return Array.isArray(rows) && rows[0] ? rows[0] : null;
+  } catch {
+    return null;
+  }
+}
+
+async function candidateEmail(client: { send: (m: Record<string, unknown>) => Promise<unknown> }, from: string, key: string, r: Record<string, string>) {
+  const def = DEFAULT_TEMPLATES[key] ?? DEFAULT_TEMPLATES.received;
+  const row = await loadTemplate(key);
+  const pick = (v: unknown, d: string) => (typeof v === "string" && v.trim() ? v : d);
+  const tpl: Tpl = { subject: pick(row?.subject, def.subject), heading: pick(row?.heading, def.heading), body: pick(row?.body, def.body) };
+  const name = String(r.name ?? "").trim();
+  const vars: Record<string, string> = {
+    name,
+    first_name: name.split(/\s+/)[0] || "there",
+    role: String(r.role ?? ""),
+    duration: String(r.duration ?? ""),
+    status: LABEL[key] ?? key,
+    tracking_id: String(r.tracking_code ?? ""),
+    track_link: SITE_URL ? `${SITE_URL}/track/?id=${encodeURIComponent(r.tracking_code ?? "")}` : "",
+  };
+  await client.send({
+    from,
+    to: r.email,
+    subject: renderText(tpl.subject, vars).replace(/[\r\n]+/g, " ").trim(),
+    content: "auto",
+    html: wrap(renderText(tpl.heading, vars).replace(/[\r\n]+/g, " ").trim(), renderHtml(tpl.body, vars)),
+  });
+}
+
 const wrap = (title: string, body: string) => `
 <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;border:1px solid #dce6f5;border-radius:16px;overflow:hidden">
   <div style="background:linear-gradient(120deg,#0A6CFF,#00B8D9);color:#fff;padding:20px 24px;font-size:20px;font-weight:bold">Apex Lark</div>
@@ -143,31 +247,11 @@ Deno.serve(async (req) => {
           Qualification: ${esc(r.qual)}, ${esc(r.college)}<br>Skills: ${esc(r.skills)}</p>
           <p>Open the Recruiter dashboard to review the resume.</p>`),
       });
-      await client.send({
-        from, to: r.email,
-        subject: "We received your application – Apex Lark",
-        content: "auto",
-        html: wrap(`Thank you, ${r.name}!`, `
-          <p>We have received your application for <b>${esc(r.role)}</b> (${esc(r.duration)}).</p>
-          <p style="background:#f4f8ff;border:2px dashed #cbd7e3;border-radius:12px;padding:12px 16px;text-align:center">Your tracking ID<br><b style="font-size:24px;letter-spacing:2px;color:#0A6CFF">${esc(r.tracking_code)}</b></p>
-          <p>Current status: <b>Application received</b></p>
-          <p>Keep this ID. You can use it any time to check your application status.</p>
-          <p>Our team will review your resume and contact you about the next steps.</p>${track}`),
-      });
+      await candidateEmail(client, from, "received", r);
       await sendText(r, "received", LABEL.received);
     } else if (p.table === "applications" && p.type === "UPDATE" && r.status !== p.old_record?.status) {
       const label = LABEL[r.status] ?? r.status;
-      const extra = r.status === "selected"
-        ? "<p>Congratulations! Our team will contact you shortly with the next details.</p>"
-        : r.status === "rejected"
-        ? "<p>Thank you for your interest. You are welcome to apply again in the future.</p>"
-        : "<p>We will keep you updated as your application moves forward.</p>";
-      await client.send({
-        from, to: r.email,
-        subject: `Application update: ${label}`,
-        content: "auto",
-        html: wrap(`Your application: ${label}`, `<p>Hi ${esc(r.name)}, your application for <b>${esc(r.role)}</b> is now at the stage: <b>${esc(label)}</b>.</p><p>Tracking ID: <b>${esc(r.tracking_code)}</b></p>${extra}${track}`),
-      });
+      await candidateEmail(client, from, r.status, r);
       await sendText(r, "status", label);
     } else if (p.table === "messages" && p.type === "INSERT") {
       await client.send({
