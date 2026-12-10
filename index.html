@@ -671,6 +671,9 @@ body[data-pg="recruiters"] .annbar{display:none!important}
 .emlink{color:#0A6CFF;font-weight:700;text-decoration:underline}
 .sform{grid-template-columns:minmax(0,1fr)}
 .sform>*{min-width:0}
+.emtrow{display:flex;gap:10px;flex-wrap:wrap}
+.emtrow input{flex:1 1 220px;min-width:0;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;font:400 16px "DM Sans",sans-serif}
+.emtrow input:focus{border-color:var(--blue);outline:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -1089,6 +1092,9 @@ body[data-pg="recruiters"] .annbar{display:none!important}
           <div id="emmsg" class="cmsg" role="status"></div>
         </form>
         <div class="panel" style="margin-top:16px"><h3>Preview</h3><div id="empv"></div><p class="sub" style="margin:10px 0 0;font-size:13px">The preview uses sample data. WhatsApp and SMS texts have their own fixed wording.</p></div>
+        <div class="panel" style="margin-top:16px"><h3>Send a test email</h3><p class="sub" style="margin:0 0 12px">Checks that emails can really be sent from your website. The test email goes to the address you type here.</p>
+          <div class="emtrow"><input id="emtto" type="email" placeholder="your@email.com" aria-label="Test email address"><button class="btn" type="button" id="emtbtn">Send test email</button></div>
+          <div id="emtmsg" class="cmsg" role="status"></div></div>
       </div>
       </div>
 
@@ -1217,6 +1223,15 @@ body[data-pg="recruiters"] .annbar{display:none!important}
         return sup.then(function(){return b.id?sb.from('testimonials').update(srow).eq('id',b.id):sb.from('testimonials').insert(srow)}).then(chk);
       }
       if(a==='tes_delete')return sb.from('testimonials').select('photo_path').eq('id',b.id).maybeSingle().then(function(r){var rp=r.data&&r.data.photo_path;return sb.from('testimonials').delete().eq('id',b.id).then(function(x){chk(x);if(rp)sb.storage.from('team').remove([rp]);return {ok:true}})});
+      if(a==='em_test')return sb.functions.invoke('notify',{body:{test:true,to:b.to}}).then(function(r){
+        if(r.error){
+          var er=r.error,cx=er.context;
+          if(cx&&typeof cx.json==='function')return cx.json().then(function(j){throw {ok:false,error:'server',message:(j&&j.error)||('The notify function answered '+cx.status)}},function(){throw {ok:false,error:'server',message:'The notify function answered '+(cx.status||'with an error')}});
+          throw {ok:false,error:'fn',message:'Cannot reach the notify function. Is it deployed? (Supabase > Edge Functions > notify)'};
+        }
+        var d=r.data;if(!d||d.ok!==true)throw {ok:false,error:'mail',message:(d&&d.error)||'The test email could not be sent.',provider:d&&d.provider};
+        return {ok:true,provider:d.provider};
+      });
       if(a==='em_save')return sb.from('email_templates').upsert(b.row).then(chk);
       if(a==='em_delete')return sb.from('email_templates').delete().eq('key',b.key).then(chk);
       throw ER('unknown');
@@ -1785,6 +1800,13 @@ var fails=0,lockUntil=0;
   $('emf').elements.emkey.addEventListener('change',emLoad);
   $('emf').addEventListener('input',function(e){if(e.target.name&&e.target.name!=='emkey'){this.dataset.dirty='1';emPreview()}});
   document.querySelector('.stb[data-s=emails]').addEventListener('click',function(){setTimeout(emLoad,0)});
+  $('emtbtn').addEventListener('click',function(){
+    var to=$('emtto').value.trim(),m=$('emtmsg'),b=this;
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)){m.textContent='Enter a valid email address.';return}
+    b.disabled=true;m.textContent='Sending the test email…';
+    api({action:'em_test',to:to}).then(function(j){m.textContent='✓ Test email sent to '+to+' using "'+j.provider+'". Check the inbox and the Spam folder.'},function(err){m.textContent='✗ '+((err&&err.message)||'The test email could not be sent.')}).then(function(){b.disabled=false});
+  });
+  document.querySelector('.stb[data-s=emails]').addEventListener('click',function(){if(sb&&!$('emtto').value)sb.auth.getSession().then(function(s){var u=s&&s.data&&s.data.session&&s.data.session.user;if(u&&u.email&&!$('emtto').value)$('emtto').value=u.email})});
   $('emf').addEventListener('submit',function(e){
     e.preventDefault();var f=this,x=f.elements,m=$('emmsg'),k=x.emkey.value,sub=x.emsub.value.trim(),head=x.emhead.value.trim(),body=x.embody.value.trim();
     if(sub.length<3||body.length<10){m.textContent='Please write a subject and a message.';return}
