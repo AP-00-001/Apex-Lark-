@@ -1,17 +1,22 @@
 // Supabase Edge Function: notify
-// Sends emails (through Gmail SMTP) when:
+// Sends emails when:
 //   - a candidate submits an application  -> email to recruiter + "received" email to candidate
 //   - a recruiter changes the status      -> email to candidate
 //   - someone sends a contact message     -> email to recruiter
 //
 // Called by Database Webhooks (see SETUP.md).
 
-import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
+// HOW EMAILS ARE SENT (the first one that is configured is used, or force one with MAIL_PROVIDER):
+//   gas     Google Apps Script relay (free, uses your Gmail)  needs GAS_URL, GAS_SECRET        <- easiest
+//   resend  Resend.com HTTP API                               needs RESEND_API_KEY, MAIL_FROM
+//   brevo   Brevo.com HTTP API                                needs BREVO_API_KEY, MAIL_FROM (a verified sender)
+//   smtp    Gmail SMTP                                        needs GMAIL_USER, GMAIL_APP_PASSWORD
+//           (Supabase may block SMTP ports. If the Logs say "connection refused" or time out, use gas/resend/brevo.)
 
-const GMAIL_USER = Deno.env.get("GMAIL_USER")!;                 // e.g. support.apexlark@gmail.com
-const GMAIL_APP_PASSWORD = Deno.env.get("GMAIL_APP_PASSWORD")!; // 16-character Google app password
-const NOTIFY_TO = Deno.env.get("NOTIFY_TO") ?? GMAIL_USER;      // recruiter inbox
-const SECRET = Deno.env.get("WEBHOOK_SECRET")!;                 // any long random text
+const GMAIL_USER = Deno.env.get("GMAIL_USER") ?? "";                 // e.g. support.apexlark@gmail.com
+const GMAIL_APP_PASSWORD = Deno.env.get("GMAIL_APP_PASSWORD") ?? ""; // 16-character Google app password
+const NOTIFY_TO = Deno.env.get("NOTIFY_TO") ?? GMAIL_USER;           // recruiter inbox
+const SECRET = Deno.env.get("WEBHOOK_SECRET") ?? "";                 // any long random text
 const SITE_URL = (Deno.env.get("SITE_URL") ?? "").replace(/\/$/, ""); // e.g. https://apexlark.cv
 
 // ---- Text messages (optional). Leave TEXT_PROVIDER unset to send emails only. ----
@@ -120,7 +125,120 @@ async function loadTemplate(key: string): Promise<Partial<Tpl> | null> {
   }
 }
 
-async function candidateEmail(client: { send: (m: Record<string, unknown>) => Promise<unknown> }, from: string, key: string, r: Record<string, string>) {
+// ---- Sending email (several providers) -----------------------------------------------------
+type Mail = { from: string; to: string; subject: string; html: string; replyTo?: string };
+type Mailer = { provider: string; send: (m: Mail) => Promise<void>; close: () => Promise<void> };
+
+const MAIL_PROVIDER = (Deno.env.get("MAIL_PROVIDER") ?? "").toLowerCase().trim();
+const MAIL_FROM = Deno.env.get("MAIL_FROM") ?? "";
+const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
+const BREVO_API_KEY = Deno.env.get("BREVO_API_KEY") ?? "";
+const GAS_URL = Deno.env.get("GAS_URL") ?? "";
+const GAS_SECRET = Deno.env.get("GAS_SECRET") ?? "";
+
+export function pickProvider(): string {
+  if (MAIL_PROVIDER) return MAIL_PROVIDER;
+  if (GAS_URL) return "gas";
+  if (RESEND_API_KEY) return "resend";
+  if (BREVO_API_KEY) return "brevo";
+  return "smtp";
+}
+
+// Names (never values) of the secrets that are missing for the chosen provider.
+export function missingConfig(provider: string): string[] {
+  const need: Record<string, [string, string][]> = {
+    smtp: [["GMAIL_USER", GMAIL_USER], ["GMAIL_APP_PASSWORD", GMAIL_APP_PASSWORD]],
+    resend: [["RESEND_API_KEY", RESEND_API_KEY], ["MAIL_FROM", MAIL_FROM]],
+    brevo: [["BREVO_API_KEY", BREVO_API_KEY], ["MAIL_FROM or GMAIL_USER", MAIL_FROM || GMAIL_USER]],
+    gas: [["GAS_URL", GAS_URL], ["GAS_SECRET", GAS_SECRET]],
+  };
+  const list = need[provider];
+  if (!list) return [`MAIL_PROVIDER "${provider}" is not one of gas, resend, brevo, smtp`];
+  return list.filter(([, v]) => !v).map(([n]) => n);
+}
+
+export const fromAddress = () => MAIL_FROM || `Apex Lark <${GMAIL_USER}>`;
+
+function parseFrom(f: string): { name: string; email: string } {
+  const m = f.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  return m ? { name: m[1].replace(/^"|"$/g, ""), email: m[2] } : { name: "Apex Lark", email: f.trim() };
+}
+
+async function httpFail(provider: string, res: Response): Promise<never> {
+  const t = (await res.text().catch(() => "")).slice(0, 300);
+  throw new Error(`${provider} answered ${res.status}: ${t}`);
+}
+
+export function makeMailer(): Mailer {
+  const provider = pickProvider();
+  if (provider === "resend") {
+    return {
+      provider,
+      send: async (m) => {
+        const res = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ from: m.from, to: [m.to], subject: m.subject, html: m.html, reply_to: m.replyTo }),
+        });
+        if (!res.ok) await httpFail("Resend", res);
+      },
+      close: async () => {},
+    };
+  }
+  if (provider === "brevo") {
+    return {
+      provider,
+      send: async (m) => {
+        const s = parseFrom(m.from);
+        const res = await fetch("https://api.brevo.com/v3/smtp/email", {
+          method: "POST",
+          headers: { "api-key": BREVO_API_KEY, "Content-Type": "application/json", accept: "application/json" },
+          body: JSON.stringify({
+            sender: { name: s.name, email: s.email },
+            to: [{ email: m.to }],
+            subject: m.subject,
+            htmlContent: m.html,
+            ...(m.replyTo ? { replyTo: { email: m.replyTo } } : {}),
+          }),
+        });
+        if (!res.ok) await httpFail("Brevo", res);
+      },
+      close: async () => {},
+    };
+  }
+  if (provider === "gas") {
+    return {
+      provider,
+      send: async (m) => {
+        const res = await fetch(GAS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ secret: GAS_SECRET, to: m.to, subject: m.subject, html: m.html, replyTo: m.replyTo ?? "", name: parseFrom(m.from).name || "Apex Lark" }),
+          redirect: "follow",
+        });
+        const j = await res.json().catch(() => null);
+        if (!res.ok || !j || j.ok !== true) throw new Error(`Apps Script relay failed: ${(j && j.error) || res.status}`);
+      },
+      close: async () => {},
+    };
+  }
+  // smtp (default). The library is loaded only when needed.
+  // deno-lint-ignore no-explicit-any
+  let client: any = null;
+  return {
+    provider: "smtp",
+    send: async (m) => {
+      if (!client) {
+        const { SMTPClient } = await import("https://deno.land/x/denomailer@1.6.0/mod.ts");
+        client = new SMTPClient({ connection: { hostname: "smtp.gmail.com", port: 465, tls: true, auth: { username: GMAIL_USER, password: GMAIL_APP_PASSWORD } } });
+      }
+      await client.send({ from: m.from, to: m.to, replyTo: m.replyTo, subject: m.subject, content: "auto", html: m.html });
+    },
+    close: async () => { if (client) await client.close(); },
+  };
+}
+
+async function candidateEmail(client: Mailer, from: string, key: string, r: Record<string, string>) {
   const def = DEFAULT_TEMPLATES[key] ?? DEFAULT_TEMPLATES.received;
   const row = await loadTemplate(key);
   const pick = (v: unknown, d: string) => (typeof v === "string" && v.trim() ? v : d);
@@ -139,7 +257,6 @@ async function candidateEmail(client: { send: (m: Record<string, unknown>) => Pr
     from,
     to: r.email,
     subject: renderText(tpl.subject, vars).replace(/[\r\n]+/g, " ").trim(),
-    content: "auto",
     html: wrap(renderText(tpl.heading, vars).replace(/[\r\n]+/g, " ").trim(), renderHtml(tpl.body, vars)),
   });
 }
@@ -223,49 +340,98 @@ export async function sendText(r: Record<string, string>, kind: "received" | "st
   }
 }
 
-Deno.serve(async (req) => {
-  if (req.headers.get("x-webhook-secret") !== SECRET) return new Response("forbidden", { status: 403 });
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-webhook-secret",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
-  const p = await req.json(); // { type, table, record, old_record }
+// The dashboard "Send test email" button calls this function with the logged-in recruiter's token.
+async function isRecruiter(req: Request): Promise<boolean> {
+  const auth = req.headers.get("authorization") ?? "";
+  if (!/^Bearer\s+\S+/i.test(auth) || !SB_URL) return false;
+  const apikey = Deno.env.get("SUPABASE_ANON_KEY") ?? SB_SERVICE_KEY;
+  try {
+    const res = await fetch(`${SB_URL}/auth/v1/user`, { headers: { Authorization: auth, apikey } });
+    if (!res.ok) return false;
+    const u = await res.json();
+    return !!(u && u.id);
+  } catch {
+    return false;
+  }
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+
+  // deno-lint-ignore no-explicit-any
+  let p: any = {};
+  try { p = await req.json(); } catch { return json({ ok: false, error: "Bad request" }, 400); }
+
+  // ---- Test email from the dashboard ----
+  if (p && p.test === true) {
+    if (!(await isRecruiter(req))) return json({ ok: false, error: "Please log in as a recruiter first." }, 401);
+    const to = String(p.to ?? "").trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return json({ ok: false, error: "Enter a valid email address." }, 400);
+    const provider = pickProvider();
+    const missing = missingConfig(provider);
+    if (missing.length) return json({ ok: false, provider, error: `Missing in Edge Function secrets: ${missing.join(", ")}` });
+    const mailer = makeMailer();
+    try {
+      await mailer.send({ from: fromAddress(), to, subject: "Apex Lark test email", html: wrap("It works!", `<p>This is a test email from your Apex Lark website.</p><p>Sent using: <b>${esc(provider)}</b></p>`) });
+      return json({ ok: true, provider });
+    } catch (err) {
+      console.error("Test email failed", err);
+      return json({ ok: false, provider, error: String((err as Error)?.message ?? err).slice(0, 300) });
+    } finally {
+      await mailer.close().catch(() => {});
+    }
+  }
+
+  // ---- Database webhook ----
+  if (!SECRET || req.headers.get("x-webhook-secret") !== SECRET) return json({ ok: false, error: "forbidden" }, 403);
+
   const r = p.record ?? {};
-  const client = new SMTPClient({
-    connection: { hostname: "smtp.gmail.com", port: 465, tls: true, auth: { username: GMAIL_USER, password: GMAIL_APP_PASSWORD } },
-  });
-  const from = `Apex Lark <${GMAIL_USER}>`;
-  const trackUrl = SITE_URL ? `${SITE_URL}/track/?id=${encodeURIComponent(r.tracking_code ?? "")}` : "";
-  const track = SITE_URL ? `<p><a href="${trackUrl}" style="color:#0A6CFF;font-weight:bold">Track your application status</a></p>` : "";
+  const mailer = makeMailer();
+  const from = fromAddress();
+  const errors: string[] = [];
+  const attempt = async (label: string, fn: () => Promise<unknown>) => {
+    try { await fn(); } catch (err) {
+      console.error(`${label} failed`, err);
+      errors.push(`${label}: ${String((err as Error)?.message ?? err).slice(0, 200)}`);
+    }
+  };
 
   try {
     if (p.table === "applications" && p.type === "INSERT") {
-      await client.send({
+      await attempt("recruiter email", () => mailer.send({
         from, to: NOTIFY_TO, replyTo: r.email,
         subject: `New application: ${r.name} (${r.role})`,
-        content: "auto",
         html: wrap("New application", `
           <p><b>${esc(r.name)}</b> applied for <b>${esc(r.role)}</b> (${esc(r.duration)}).</p>
           <p>Tracking ID: <b>${esc(r.tracking_code)}</b><br>Email: ${esc(r.email)}<br>Phone: ${esc(r.phone)}<br>City: ${esc(r.city)}<br>
           Qualification: ${esc(r.qual)}, ${esc(r.college)}<br>Skills: ${esc(r.skills)}</p>
           <p>Open the Recruiter dashboard to review the resume.</p>`),
-      });
-      await candidateEmail(client, from, "received", r);
+      }));
+      await attempt("candidate email", () => candidateEmail(mailer, from, "received", r));
       await sendText(r, "received", LABEL.received);
     } else if (p.table === "applications" && p.type === "UPDATE" && r.status !== p.old_record?.status) {
       const label = LABEL[r.status] ?? r.status;
-      await candidateEmail(client, from, r.status, r);
+      await attempt("candidate email", () => candidateEmail(mailer, from, r.status, r));
       await sendText(r, "status", label);
     } else if (p.table === "messages" && p.type === "INSERT") {
-      await client.send({
+      await attempt("recruiter email", () => mailer.send({
         from, to: NOTIFY_TO, replyTo: r.email,
         subject: `New message: ${r.subject || "Website enquiry"} from ${r.name}`,
-        content: "auto",
         html: wrap("New website message", `
           <p><b>${esc(r.name)}</b> (${esc(r.email)}${r.phone ? ", " + esc(r.phone) : ""})</p>
           <p style="white-space:pre-wrap;background:#f4f8ff;padding:12px;border-radius:10px">${esc(r.message)}</p>
           <p>Reply directly to this email to answer them.</p>`),
-      });
+      }));
     }
   } finally {
-    await client.close();
+    await mailer.close().catch(() => {});
   }
-  return new Response("ok");
+  return json({ ok: errors.length === 0, provider: mailer.provider, errors }, errors.length ? 502 : 200);
 });
